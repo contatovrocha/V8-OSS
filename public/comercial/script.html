@@ -2,10 +2,10 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="favicon.png">
-<title>Script SDR · Black Million</title>
+<title>Manual de Pré-vendas · Black Million</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="em-db.js"></script>
+<script src="em-db-script.js"></script>
 <style>
 /* Layout: roteiro da ligação à esquerda (passo a passo), ficha do lead fixa à direita; pós-ligação embaixo */
 :root{--bg:#050505;--panel:#0e0d0b;--panel2:#13110e;--field:#090807;--line:#2a251c;--fg:#f5f2ea;--mut:#a39d91;--dim:#6b665c;--gold:#d4a64a;--gold2:#f3d58a;--ok:#5fbf86;--warn:#e8a33c;color-scheme:dark}
@@ -76,18 +76,51 @@ td a{color:var(--gold2)}
 .crm-s{font:600 11.5px Inter,sans-serif;color:var(--ok)}
 #crm{font:500 13px/1.5 Inter,sans-serif;background:#050505;min-height:230px;color:var(--fg);resize:vertical}
 .res{display:grid;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px;margin-bottom:22px}
+.kp{border:1px solid var(--line);background:var(--field);border-radius:16px;padding:14px 16px}
+.kp b{display:block;font:800 30px Sora,sans-serif;color:var(--gold2)}.kp span{color:var(--mut);font-size:13.5px}
+.sec{font:800 24px Sora,sans-serif;margin:26px 0 12px;display:flex;align-items:center;gap:12px}
+.sec span{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--gold);color:#1a1205;font-size:17px}
+.links a[href^="#"]{color:var(--fg)}
+.pos4{margin-top:12px}
+.accs{display:grid;gap:8px}
+.acc{border:1px solid var(--line);border-radius:14px;background:#0a0908}
+.acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 14px;flex-wrap:wrap}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";margin-left:auto;font:700 18px Inter,sans-serif;color:var(--gold)}
+.acc[open] summary::after{content:"–"}
+.acc .tp{font:700 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;border-radius:99px;padding:3px 9px;background:rgba(77,166,255,.14);color:#8cc4ff}
+.acc .tp.call{background:rgba(95,191,134,.14);color:var(--ok)}
+.acc .tp.obj{background:rgba(212,166,74,.14);color:var(--gold2)}
+.acc summary b{font:700 15px Inter,sans-serif}
+.acc summary small{color:var(--dim);font-size:12.5px}
+.acc .body{padding:0 14px 14px}
+.acc .msg{min-height:0}
+.acc .bt{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.acc .bt .btn{padding:9px 14px;font-size:13px}
+.acc .tip{margin:8px 0 0;color:var(--mut);font-size:13px}
+@media (max-width:900px){.kpis{grid-template-columns:1fr 1fr}}
 </style>
 </head><body>
 <div class="wrap">
   <header class="top">
     <div>
-      <div class="eyebrow">Ação Black Million · Ligação SDR</div>
-      <h1>Script de ligação <span>Black Million</span></h1>
-      <p>Siga a ordem, anote as respostas na ficha ao lado e agende a consultoria ainda na ligação.</p>
+      <div class="eyebrow">E-commerce Million · Ação Black Million</div>
+      <h1>Manual de <span>Pré-vendas</span></h1>
+      <p>Tudo do SDR num lugar: ligação, agendamento, confirmação, follow-up e objeções. Preencha a ficha e as mensagens já saem com o nome do lead.</p>
     </div>
-    <nav class="links" aria-label="Painel comercial"><a href="./">Cockpit</a><a href="placar.html">Placar</a></nav>
+    <nav class="links" aria-label="Seções do manual"><a href="#metas">Metas</a><a href="#ligacao">1 · Ligação</a><a href="#depois">2 · Agendamento</a><a href="#posag">Pós-agendamento</a><a href="#followup">3 · Follow-up</a><a href="#objecoes">Objeções</a><a href="aovivo.html">Placar ao vivo</a></nav>
   </header>
 
+  <section class="panel kpis" id="metas" aria-label="Metas e regras do SDR">
+    <div class="kp"><b>8</b><span>agendamentos por dia, cada SDR</span></div>
+    <div class="kp"><b>30</b><span>ligações por dia para chegar nos 8</span></div>
+    <div class="kp"><b>2</b><span>ligações por dia no máximo por lead, em horários diferentes</span></div>
+    <div class="kp"><b>100%</b><span>das ligações registradas aqui, com o resultado</span></div>
+  </section>
+
+  <h2 class="sec" id="ligacao"><span>1</span> Ligação</h2>
   <div class="grid">
     <section class="steps" aria-label="Roteiro da ligação">
       <article class="panel st">
@@ -195,6 +228,7 @@ td a{color:var(--gold2)}
     </aside>
   </div>
 
+  <h2 class="sec" id="depois"><span>2</span> Agendamento</h2>
   <section class="panel post" aria-label="Depois da ligação">
     <h2>Depois de agendar</h2>
     <p class="sub">Faça na ordem: crie a reunião, cole o link do Meet e envie para o lead.</p>
@@ -210,7 +244,7 @@ td a{color:var(--gold2)}
         <label for="fMeet">Link do Meet</label><input id="fMeet" type="url" placeholder="https://meet.google.com/abc-defg-hij">
       </div>
       <div class="ckc">
-        <div class="t">3 · Enviar para o lead</div>
+        <div class="t">3 · Confirmação de agendamento</div>
         <div class="msg" id="msg"></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
           <button class="btn gold" type="button" id="bCopiar">Copiar mensagem</button>
@@ -218,14 +252,34 @@ td a{color:var(--gold2)}
         </div>
       </div>
     </div>
+    <div class="ckc pos4" id="posag">
+      <div class="t">4 · Pós-agendamento</div>
+      <p>Até a consultoria, mande na ordem. Clique para abrir a mensagem: ela já vem com o nome do lead, o dia, o horário e o link.</p>
+      <div class="accs" data-grupo="pos"></div>
+    </div>
     <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px">
       <button class="btn gold" type="button" id="bSalvar">Salvar agendamento</button>
       <span class="note" id="note" role="status"></span>
     </div>
   </section>
 
+  <h2 class="sec" id="followup"><span>3</span> Follow-up</h2>
+  <section class="panel post" aria-label="Follow-up">
+    <h2>Lead que não agendou</h2>
+    <p class="sub">5 dias, alternando WhatsApp e ligação. Use os campos {h1} e {h2} para dar duas opções de horário.</p>
+    <div class="accs" data-grupo="fuA"></div>
+    <h2 style="margin-top:22px">Lead que faltou na consultoria</h2>
+    <p class="sub">Aja rápido: quanto antes, maior a chance de reagendar.</p>
+    <div class="accs" data-grupo="fuB"></div>
+  </section>
+
+  <h2 class="sec" id="objecoes"><span>?</span> Objeções na ligação</h2>
+  <section class="panel post" aria-label="Objeções">
+    <div class="accs" data-grupo="obj"></div>
+  </section>
+
   <section class="panel list" aria-label="Agendamentos">
-    <h2>Agendamentos Black Million</h2>
+    <h2>Seus agendamentos de hoje</h2><p style="margin:-6px 0 12px;color:var(--mut);font-size:13px">Mostra o que foi salvo neste aparelho, nesta sessão. A lista completa fica no cockpit.</p>
     <div class="tbl"><table id="tab"></table></div>
   </section>
 </div>
@@ -267,7 +321,34 @@ function upd(){
   $('bAgenda').href=cal;
   var w=($('fWpp').value||'').replace(/\D/g,'');if(w&&w.length<=11)w='55'+w;$('bWpp').href=w?'https://wa.me/'+w+'?text='+encodeURIComponent(msgTxt()):'#';
 }
-ids.forEach(function(id){$(id).addEventListener('input',upd);$(id).addEventListener('change',upd)});
+
+/* Manual: mensagens de pós-agendamento, follow-up e objeções, preenchidas com a ficha */
+var MANUAL=[{"g": "pos", "k": "wpp", "t": "1 · Confirmação", "h": "logo após agendar", "m": "Oi, {nome}! Aqui é {eu}, da E-commerce Million.\n\nSua consultoria da Black Million está marcada:\n📅 {dia} às {hora}\n🔗 {link}\n\nResponda *SIM* para confirmar sua presença.", "tip": ""}, {"g": "pos", "k": "wpp", "t": "2 · Lembrete", "h": "véspera, fim da tarde", "m": "Oi, {nome}! Passando para lembrar da sua consultoria amanhã às {hora}.\n🔗 {link}\n\nEstá confirmado?", "tip": ""}, {"g": "pos", "k": "wpp", "t": "3 · Dia da reunião", "h": "de manhã", "m": "Bom dia, {nome}! Sua consultoria é hoje às {hora}.\n\nMe confirma com *SIM*? Sem confirmação, precisamos liberar o horário.", "tip": ""}, {"g": "pos", "k": "wpp", "t": "4 · Na hora", "h": "15 min antes", "m": "{nome}, começamos em 15 minutos.\n🔗 {link}\n\nTe espero na sala!", "tip": ""}, {"g": "pos", "k": "wpp", "t": "Cancelamento", "h": "se não respondeu nenhuma mensagem · 2 a 3 h antes", "m": "{nome}, como não tivemos retorno, vamos cancelar sua consultoria de hoje às {hora}.\n\nSe ainda quiser manter, responda *SIM* em até 20 minutos.", "tip": "Respondeu SIM: mantém a reunião. Não respondeu: libere o horário e registre como Follow-up."}, {"g": "fuA", "k": "wpp", "t": "Dia 1 · Mensagem após não atender", "h": "até 5 min depois", "m": "Oi, {nome}! Aqui é {eu}, da E-commerce Million. Acabei de te ligar 🙂\n\nÉ sobre a Black Million: o Fabrício e o Fabiano montaram um programa de aceleração para fechar o mês e estamos selecionando 10 operações de marketplace.\n\nPosso te ligar em 2 minutinhos?", "tip": ""}, {"g": "fuA", "k": "wpp", "t": "Dia 1 · Quando pediu retorno", "h": "na hora", "m": "{nome}, combinado! Te ligo {h1} para a gente terminar aquela conversa sobre a sua operação. Se mudar alguma coisa, me avisa por aqui 👍", "tip": ""}, {"g": "fuA", "k": "call", "t": "Dia 1 · Ligação 2", "h": "2 a 3 h depois", "m": "“Oi, {nome}! {eu}, da E-commerce Million. Te mandei uma mensagem agora há pouco. É rapidinho: você tem operação no marketplace, né?”", "tip": "Se confirmar, siga o roteiro do passo 2 em diante."}, {"g": "fuA", "k": "wpp", "t": "Dia 2 · Curiosidade", "h": "manhã", "m": "Bom dia, {nome}! Rapidinho:\n\nA maioria das operações de marketplace que a gente analisa trava em um destes pontos: margem, anúncio ou conversão.\n\nNa consultoria da Black Million o nosso especialista olha a sua operação e mostra qual deles está segurando o seu faturamento. Para empresas qualificadas o cadastro é gratuito.\n\nTenho {h1} ou {h2} hoje. Qual fica melhor?", "tip": ""}, {"g": "fuA", "k": "call", "t": "Dia 2 · Ligação 3", "h": "tarde", "m": "“Oi, {nome}! {eu}, da E-commerce Million. Te mandei de manhã sobre a consultoria da Black Million. Me conta: hoje, qual é a sua meta de faturamento por mês?”", "tip": ""}, {"g": "fuA", "k": "wpp", "t": "Dia 3 · Áudio curto", "h": "manhã · até 30 s", "m": "Oi, {nome}, aqui é {eu}, da E-commerce Million. Tô separando hoje as últimas operações para a Black Million e lembrei de você. Se você quer chegar na sua meta ainda neste mês, a consultoria é o primeiro passo, e é online. Me responde aqui qual horário fica bom que eu já te encaixo. Abraço!", "tip": "Grave como áudio. Fale o nome do lead logo no início."}, {"g": "fuA", "k": "call", "t": "Dia 3 · Ligação 4", "h": "fim da tarde", "m": "“{nome}, {eu}, da E-commerce Million. Da última vez você me falou que a meta é {meta} e que o que mais trava hoje é {desafio}. É exatamente isso que o especialista ataca na consultoria. Consigo {h1} ou {h2}: qual você prefere?”", "tip": ""}, {"g": "fuA", "k": "wpp", "t": "Dia 4 · Prazo", "h": "manhã", "m": "{nome}, as inscrições da Black Million fecham {prazo}.\n\nDepois disso as consultorias voltam para a agenda normal. Quer que eu reserve um horário para você antes disso? Tenho {h1} ou {h2}.", "tip": ""}, {"g": "fuA", "k": "call", "t": "Dia 5 · Última ligação", "h": "horário diferente", "m": "“Oi, {nome}! {eu}, da E-commerce Million. Tô fechando a lista da Black Million hoje e não queria deixar você de fora sem te perguntar: faz sentido para você agora ou é melhor eu te procurar no próximo mês?”", "tip": ""}, {"g": "fuA", "k": "wpp", "t": "Dia 5 · Encerramento", "h": "se não atender", "m": "{nome}, tentei falar com você nos últimos dias e não quero ficar insistindo 🙂\n\nVou encerrar a sua inscrição na Black Million. Se ainda fizer sentido, é só me responder SIM aqui que eu te encaixo no próximo horário livre.", "tip": "Registre como Follow-up e volte a falar no início do próximo mês."}, {"g": "fuB", "k": "wpp", "t": "5 min depois do horário", "h": "na hora", "m": "{nome}, tô aqui na sala com o especialista te esperando 🙂\n{link}\n\nConsegue entrar agora?", "tip": ""}, {"g": "fuB", "k": "call", "t": "10 min depois do horário", "h": "ligação", "m": "“Oi, {nome}, tudo bem? {eu}, da E-commerce Million. A gente estava te esperando na consultoria agora. Aconteceu alguma coisa? Consigo segurar o especialista mais alguns minutos, ou a gente remarca para {h1}.”", "tip": ""}, {"g": "fuB", "k": "wpp", "t": "Fim do dia", "h": "reagendar", "m": "{nome}, imagino que o dia apertou, acontece! Deixei a sua vaga da Black Million guardada.\n\nConsigo amanhã {h1} ou {h2}. Qual fica melhor?", "tip": ""}, {"g": "fuB", "k": "call", "t": "Dia seguinte, de manhã", "h": "ligação", "m": "“{nome}, bom dia! {eu}, da E-commerce Million. Guardei a sua vaga da consultoria. Vamos remarcar? Tenho {h1} ou {h2}.”", "tip": "Não atendeu nem respondeu? Volte para \"Lead que não agendou\", dia 3."}, {"g": "obj", "k": "obj", "t": "\"Tô sem tempo agora.\"", "h": "", "m": "“Entendo, por isso vou ser rápido: só preciso marcar o horário. A consultoria é online e você escolhe quando. {h1} ou {h2}?”", "tip": ""}, {"g": "obj", "k": "obj", "t": "\"Me manda por WhatsApp.\"", "h": "", "m": "“Mando sim! Só que para ver se a sua operação se qualifica eu preciso de duas respostas, leva um minuto: qual é a sua meta de faturamento por mês?”", "tip": ""}, {"g": "obj", "k": "obj", "t": "\"Quanto custa?\"", "h": "", "m": "“Para empresas qualificadas o cadastro é gratuito. Na consultoria o especialista analisa a sua operação e mostra os ajustes.”", "tip": ""}, {"g": "obj", "k": "obj", "t": "\"Vou pensar.\"", "h": "", "m": "“Claro. Me ajuda a entender: o que você precisa ver para decidir? Se for isso, a consultoria responde.”", "tip": ""}, {"g": "obj", "k": "obj", "t": "\"Preciso falar com meu sócio.\"", "h": "", "m": "“Ótimo, traz ele junto na consultoria! Qual horário os dois conseguem: {h1} ou {h2}?”", "tip": ""}, {"g": "obj", "k": "obj", "t": "\"Já tenho agência / consultoria.\"", "h": "", "m": "“Perfeito, isso ajuda. A análise funciona como uma segunda opinião sobre a sua operação, e você sai com os pontos de melhoria na mão.”", "tip": ""}];
+function fillTxt(t){var v=function(id){return ($(id).value||'').trim()};var d=v('fData'),h=v('fHora'),meta=+v('fMeta')||0;
+  var dia='';if(d){var dt=new Date(d+'T12:00:00');dia=DIA[dt.getDay()]+', '+d.slice(8,10)+'/'+d.slice(5,7)}
+  var M={nome:first(v('fLead')),eu:first(v('fSdr')),dia:dia,hora:h?h.replace(':','h'):'',link:v('fMeet'),meta:meta?brl(meta):'',desafio:v('fDesafio')};
+  var P={nome:'[nome]',eu:'[seu nome]',dia:'[dia]',hora:'[horário]',link:'[link do Meet]',meta:'[meta]',desafio:'[desafio]',h1:'[horário 1]',h2:'[horário 2]',prazo:'[data limite]'};
+  return t.replace(/\{(\w+)\}/g,function(_,k){return M[k]||P[k]||'['+k+']'})}
+function wppLink(t){var w=($('fWpp').value||'').replace(/\D/g,'');if(w&&w.length<=11)w='55'+w;return w?'https://wa.me/'+w+'?text='+encodeURIComponent(t):''}
+function buildManual(){document.querySelectorAll('.accs').forEach(function(box){var g=box.dataset.grupo;box.textContent='';
+  MANUAL.filter(function(m){return m.g===g}).forEach(function(m){var d=document.createElement('details');d.className='acc';
+    var su=document.createElement('summary');var tp=document.createElement('span');tp.className='tp'+(m.k==='call'?' call':m.k==='obj'?' obj':'');tp.textContent=m.k==='call'?'📞 Ligação':m.k==='obj'?'Objeção':'💬 WhatsApp';
+    var b=document.createElement('b');b.textContent=m.t;su.appendChild(tp);su.appendChild(b);if(m.h){var sm=document.createElement('small');sm.textContent=m.h;su.appendChild(sm)}d.appendChild(su);
+    var body=document.createElement('div');body.className='body';var ms=document.createElement('div');ms.className='msg';body.appendChild(ms);
+    if(m.tip){var tip=document.createElement('p');tip.className='tip';tip.textContent=m.tip;body.appendChild(tip)}
+    var bt=document.createElement('div');bt.className='bt';var cp=document.createElement('button');cp.type='button';cp.className='btn gold';cp.textContent='Copiar';bt.appendChild(cp);
+    var wa=null;if(m.k==='wpp'){wa=document.createElement('a');wa.className='btn ghost';wa.target='_blank';wa.rel='noopener';wa.textContent='Abrir WhatsApp';bt.appendChild(wa)}
+    body.appendChild(bt);d.appendChild(body);box.appendChild(d);
+    var refresh=function(){var t=fillTxt(m.m);ms.textContent=t;if(wa){var l=wppLink(t);wa.href=l||'#';wa.setAttribute('aria-disabled',String(!l))}};
+    d._refresh=refresh;refresh();
+    cp.addEventListener('click',function(){var t=fillTxt(m.m);var ok=function(){cp.textContent='Copiado ✓';setTimeout(function(){cp.textContent='Copiar'},1500)};
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){sel()});else sel();
+      function sel(){var r=document.createRange();r.selectNodeContents(ms);var s=getSelection();s.removeAllRanges();s.addRange(r);cp.textContent='Selecionado: Ctrl+C'}});
+    if(wa)wa.addEventListener('click',function(e){if(wa.getAttribute('href')==='#'){e.preventDefault();cp.textContent='Preencha o WhatsApp na ficha';setTimeout(function(){cp.textContent='Copiar'},1800)}});
+  })})}
+function refreshManual(){document.querySelectorAll('.acc').forEach(function(d){if(d._refresh)d._refresh()})}
+buildManual();
+ids.forEach(function(id){$(id).addEventListener('input',function(){upd();refreshManual()});$(id).addEventListener('change',function(){upd();refreshManual()})});
 $('bCrm').addEventListener('click',function(){var t=crmTxt();$('crm').value=t;var ok=function(){$('crmS').textContent='Copiado ✓'};
   var fb=function(){var e=$('crm');e.focus();e.select();$('crmS').textContent='Selecionado: use Ctrl+C'};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb()});
@@ -284,7 +365,7 @@ $('bReg').addEventListener('click',async function(){var res=$('fRes').value,n=$(
   if(registrada){n.textContent='Esta ligação já foi registrada. Clique em Nova ligação para a próxima.';return}
   if(!db){n.textContent='Não foi possível conectar ao banco de dados.';return}
   $('bReg').disabled=true;try{await registrar(res);n.textContent='Ligação registrada no cockpit.'+(res==='agendado'?' Agora salve o agendamento abaixo.':'')}catch(e){n.textContent='Não deu para registrar. Tente de novo.'}$('bReg').disabled=false});
-$('bLimpar').addEventListener('click',function(){limpar();$('regNote').textContent='';upd();$('note').textContent='';window.scrollTo({top:0,behavior:'smooth'});$('fLead').focus()});
+$('bLimpar').addEventListener('click',function(){limpar();$('regNote').textContent='';upd();refreshManual();$('note').textContent='';window.scrollTo({top:0,behavior:'smooth'});$('fLead').focus()});
 $('bSalvar').addEventListener('click',async function(){
   var v={};ids.forEach(function(id){v[id]=$(id).value.trim()});
   if(!v.fLead||!v.fData||!v.fHora){$('note').textContent='Preencha pelo menos o nome do lead, a data e o horário.';return}
