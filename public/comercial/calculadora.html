@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap">
 <style>
 /* Calculadora "quanto custa esperar": Montserrat pesada, preto e dourado da E-commerce Million, calendário creme com círculos dourados, contador estilo placar */
-:root{--bg:#050505;--bg2:#0e0d0b;--card:#f6f2e9;--ink:#17140f;--mut:#a39d91;--soft:#6b665c;--red:#d4a64a;--red2:#f3d58a;--line:#2a251c;--ok:#d4a64a;--gold-d:#9c7426;color-scheme:dark}
+:root{--bg:#050505;--bg2:#0e0d0b;--card:#f6f2e9;--ink:#17140f;--mut:#b8b0a0;--soft:#948b78;--red:#d4a64a;--red2:#f3d58a;--line:#2a251c;--ok:#d4a64a;--gold-d:#9c7426;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(900px 520px at 50% -8%,rgba(212,166,74,.16),transparent 60%),linear-gradient(180deg,#0b0a08,var(--bg) 40%,#0d0a05);color:#fff;font:500 15px/1.5 Montserrat,system-ui,sans-serif;min-height:100vh}
 .num{font-variant-numeric:tabular-nums}
@@ -51,6 +51,9 @@ label small{font-weight:500;color:var(--soft)}
 .d .tag::before{content:"";position:absolute;top:-5px;left:50%;margin-left:-5px;border:5px solid transparent;border-top:0;border-bottom-color:var(--ink)}
 .d.metodo .tag{background:#b88a33;color:#1a1205}.d.metodo .tag::before{border-bottom-color:#b88a33}
 .d.withtag{margin-bottom:18px}
+.d.fut{cursor:pointer}.d.fut:hover b{background:rgba(212,166,74,.25)}
+.d.sel b,.d.sel:hover b{background:#17140f;color:#f3d58a;outline:3px solid #d4a64a;outline-offset:2px;transform:scale(1.12)}.d.sel .tag{background:#d4a64a;color:#1a1205}.d.sel .tag::before{border-bottom-color:#d4a64a}
+.proj{display:flex;align-items:center;gap:14px;white-space:nowrap;overflow:hidden;background:rgba(212,166,74,.1);border:1px solid #6d5a2e;border-radius:12px;padding:8px 12px;font:700 12.5px Montserrat,sans-serif;color:#eee6d3}.proj b{color:#f3d58a;font-weight:900}.proj .x{margin-left:auto;background:none;border:1px solid #6d5a2e;color:#f3d58a;border-radius:99px;padding:0 8px;font:800 15px/22px Montserrat,sans-serif;cursor:pointer}
 .d:nth-child(7n) .tag,.d:nth-child(7n-1) .tag{right:-2px}.d:nth-child(7n) .tag::before,.d:nth-child(7n-1) .tag::before{left:auto;right:12px;margin-left:0}
 .d:nth-child(7n+1) .tag,.d:nth-child(7n+2) .tag{left:-2px}.d:nth-child(7n+1) .tag::before,.d:nth-child(7n+2) .tag::before{left:12px;margin-left:0}
 .jump{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:4px 12px 10px}
@@ -86,7 +89,7 @@ label small{font-weight:500;color:var(--soft)}
 html.fit,html.fit body{height:100%;overflow:hidden}
 html.fit .stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;padding:26px 34px 24px;display:flex;flex-direction:column;gap:18px}
 html.fit .hero{display:flex;justify-content:space-between;align-items:flex-end;text-align:left;margin:0;gap:30px}
-html.fit h1{font-size:48px;margin:4px 0 0}html.fit h1 span{display:inline}
+html.fit h1{font-size:40px;line-height:1.08;margin:4px 0 0}html.fit h1 span{display:block}
 html.fit .hero p{font-size:19px;margin:0;max-width:430px;text-align:right;color:#d9d3c4}
 html.fit .grid{flex:1;min-height:0;display:grid;grid-template-columns:300px minmax(0,1fr) 430px;gap:18px;align-items:stretch}
 html.fit .panel{padding:16px 18px;overflow:hidden}
@@ -113,7 +116,7 @@ html:not(.fit) .chart{margin:0}
 <div class="stage" id="stage">
   <header class="hero">
     <div><div class="brand">E-commerce Million</div>
-    <h1>Seu crescimento <span>está atrasado.</span></h1></div>
+    <h1>Vamos acelerar seu crescimento. <span>Nossa meta é bater a sua!</span></h1></div>
     <p>Quanto lucro a sua operação deixa na mesa enquanto cresce no ritmo de hoje?</p>
   </header>
   <div class="grid">
@@ -148,6 +151,7 @@ html:not(.fit) .chart{margin:0}
         <div class="k pay"><small>Investimento se paga</small><b id="kP">—</b><i id="kPi"></i></div>
       </div>
       <div class="chart">
+        <div class="proj" id="proj" hidden></div>
         <div class="leg"><span><i style="background:#c4b99f"></i>Ritmo de hoje</span><span><i style="background:#f3d58a"></i>Com o método</span><span><i style="background:#f3d58a;opacity:.5"></i>Meta</span><span><i style="background:rgba(212,166,74,.35);height:10px"></i>Faturamento que se perde</span><span><i style="background:#fff;opacity:.7"></i>Investimento pago</span></div>
         <svg id="g" viewBox="0 0 760 280" role="img" aria-label="Gráfico do faturamento mês a mês no ritmo de hoje e com o método"></svg>
       </div>
@@ -160,7 +164,7 @@ html:not(.fit) .chart{margin:0}
         <div class="jump" id="jump"></div>
         <div class="cal-n" id="calN"></div>
       </div>
-      <p class="aviso"><b>Como a conta é feita:</b> o faturamento cresce em linha reta até a meta, no ritmo de hoje e no prazo do método, e para na meta. A diferença entre os dois caminhos, mês a mês, é o faturamento que se perde esperando; vezes a margem, é o lucro. O mês em que o investimento se paga é quando esse lucro novo, somado mês a mês, chega no valor investido. O prazo com o método é a meta do plano, uma simulação, e não uma garantia de resultado.</p>
+      <p class="aviso"><b>Como a conta é feita:</b> o faturamento cresce em linha reta até a meta, no ritmo de hoje e no prazo do método, e para na meta. A diferença entre os dois caminhos, mês a mês, é o faturamento que se perde esperando; vezes a margem, é o lucro. O mês em que o investimento se paga é quando esse lucro novo, somado mês a mês, chega no valor investido. Ao tocar numa data futura, o gráfico projeta até ela com o mesmo investimento: depois da meta, o método segue crescendo 8% ao mês, média conservadora dos nossos mentorados. O prazo com o método é a meta do plano, uma simulação, e não uma garantia de resultado.</p>
     </section>
   </div>
 </div>
@@ -174,7 +178,7 @@ var mes=function(n){n=Math.ceil(n);return n+' '+(n===1?'mês':'meses')};
 var MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 ['fat','cres','meta','inv'].forEach(function(i){$(i).addEventListener('blur',function(){var v=num(i);$(i).value=v?v.toLocaleString('pt-BR'):''})});
 $('invSel').onchange=function(){$('invBox').hidden=this.value!=='x';calc()};
-var CAP=60,EV={},VIEW=null,MESL=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+var META=0,CAP=60,ESC=0.08,SEL=null,EV={},VIEW=null,MESL=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 var same=function(a,b){return a&&b&&a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate()};
 var fd=function(x){return x?String(x.getDate()).padStart(2,'0')+'/'+String(x.getMonth()+1).padStart(2,'0')+'/'+x.getFullYear():''};
 function renderCal(){
@@ -182,7 +186,8 @@ function renderCal(){
   $('calH').innerHTML=MESL[m].toUpperCase()+' <em>'+y+'</em>';
   var h='';for(var i=0;i<pad;i++)h+='<div class="d out"><b></b></div>';
   for(var dd=1;dd<=days;dd++){var x=new Date(y,m,dd),c='d',tag='';
-    if(x<EV.hoje)c+=' past';
+    if(x<EV.hoje)c+=' past';else if(x>EV.hoje)c+=' fut';
+    if(same(x,SEL)){c+=' sel withtag';tag='projeção'}else
     if(same(x,EV.metodo)){c+=' metodo withtag';tag='meta com o método'}
     else if(same(x,EV.ritmo)){c+=' ritmo withtag';tag='ritmo de hoje'}
     else if(same(x,EV.pago)){c+=' pago withtag';tag='investimento pago'}
@@ -190,19 +195,21 @@ function renderCal(){
     else if(EV.metodo&&x>EV.metodo&&(EV.never||(EV.ritmo&&x<EV.ritmo)))c+=' wait';
     h+='<div class="'+c+'"><b>'+dd+'</b>'+(tag?'<span class="tag">'+tag+'</span>':'')+'</div>'}
   $('calB').innerHTML=h;
+  $('calB').querySelectorAll('.d.fut').forEach(function(el){el.onclick=function(){var dd=+el.querySelector('b').textContent,x=new Date(VIEW.y,VIEW.m,dd);SEL=same(x,SEL)?null:x;calc()}});
   var J=[['hoje','Hoje'],['metodo','Meta com o método'],['pago','Investimento pago'],['ritmo','Ritmo de hoje']].filter(function(j){return EV[j[0]]});
   $('jump').innerHTML=J.map(function(j){var on=EV[j[0]].getFullYear()===y&&EV[j[0]].getMonth()===m;return '<button type="button" data-k="'+j[0]+'" class="'+(on?'on':'')+'">'+j[1]+' · '+fd(EV[j[0]]).slice(3)+'</button>'}).join('');
   $('jump').querySelectorAll('button').forEach(function(b){b.onclick=function(){var t=EV[b.dataset.k];VIEW={y:t.getFullYear(),m:t.getMonth()};renderCal()}});
   var dias=function(a,b){return Math.round((b-a)/864e5)};
+  if(SEL){$('calN').textContent='Projeção até '+fd(SEL)+'. Toque de novo na data para limpar.';return}
   $('calN').textContent=!EV.metodo?'O faturamento já está na meta.':
-    'Faltam '+dias(EV.hoje,EV.metodo)+' dias para a meta com o método ('+fd(EV.metodo)+'). '+(EV.never?'No ritmo de hoje, a meta não chega nem em 5 anos.':'No ritmo de hoje, só em '+fd(EV.ritmo)+': '+dias(EV.metodo,EV.ritmo)+' dias a mais esperando. Cada círculo dourado é um dia de espera.');
+    'Faltam '+dias(EV.hoje,EV.metodo)+' dias para a meta com o método ('+fd(EV.metodo)+'). '+(EV.never?'No ritmo de hoje, a meta não chega nem em 5 anos.':'No ritmo de hoje, só em '+fd(EV.ritmo)+': '+dias(EV.metodo,EV.ritmo)+' dias a mais esperando. Cada círculo dourado é um dia de espera. Toque numa data futura para ver a projeção.');
 }
 function mv(n){VIEW.m+=n;if(VIEW.m<0){VIEW.m=11;VIEW.y--}if(VIEW.m>11){VIEW.m=0;VIEW.y++}renderCal()}
 function flip(v){var t=Math.round(v),s;if(t>=1e6){s=(t/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1});s=s+'M'}else if(t>=1e3){s=Math.round(t/1e3)+'K'}else s=String(t);
   var h='<i class="s">R$</i>';s.split('').forEach(function(c){h+=(c==='K'||c==='M')?'<i class="r">'+c+'</i>':c===','?'<i class="s">,</i>':'<i>'+c+'</i>'});$('flip').innerHTML=h}
 function calc(){
   var F=num('fat'),C=num('cres'),M=num('meta'),mg=num('marg')/100,MM=Math.max(1,Math.round(num('mm'))),inv=$('invSel').value==='x'?num('inv'):+$('invSel').value;
-  var g=C/6,gap=Math.max(0,M-F);$('cresH').textContent='Ritmo atual: '+brl(g)+' por mês';
+  var g=C/6,gap=Math.max(0,M-F);META=M;$('cresH').textContent='Ritmo atual: '+brl(g)+' por mês';
   var mA=g>0?gap/g:Infinity,never=!(mA<=CAP),A=never?CAP+1:Math.ceil(mA);
   var H=Math.max(Math.min(CAP,never?CAP:A),MM);
   var cur=function(t){return Math.min(M,F+g*t)},met=function(t){return Math.min(M,F+gap*Math.min(1,t/MM))};
@@ -215,7 +222,21 @@ function calc(){
   EV={hoje:T0,metodo:gap?addM(MM):null,ritmo:(gap&&!never)?new Date(T0.getTime()+Math.round(mA*30.4375)*864e5):null,pago:(gap&&PB)?addM(PB):null,never:never};
   if(VIEW===null)VIEW={y:T0.getFullYear(),m:T0.getMonth()};
   renderCal();
-  flip(lucro);draw(H,cur,met,M,F,PB);
+  var P=null;
+  if(SEL&&SEL<=T0)SEL=null;
+  if(SEL){var Ts=(SEL-T0)/864e5/30.4375,
+    curP=function(t){return F+g*t},
+    metP=function(t){return t<=MM?met(t):M*Math.pow(1+ESC,t-MM)},
+    fA=curP(Ts),fB=gap?metP(Ts):F*Math.pow(1+ESC,Ts),ex=0;
+    if(!gap)metP=function(t){return F*Math.pow(1+ESC,t)};
+    for(var q=1;q<=Math.floor(Ts);q++)ex+=Math.max(0,metP(q)-curP(q));
+    ex+=Math.max(0,metP(Ts)-curP(Ts))*(Ts-Math.floor(Ts));
+    P={Ts:Ts,cur:curP,met:metP,fA:fA,fB:fB,luc:ex*mg};
+    $('proj').hidden=false;
+    $('proj').innerHTML='<span>Em <b>'+fd(SEL)+'</b></span><span>Método <b>'+kbrl(fB)+'/mês</b></span><span>Ritmo de hoje <b>'+kbrl(fA)+'/mês</b></span><span>Lucro a mais <b>'+kbrl(P.luc)+'</b></span><button type="button" class="x" id="projX" aria-label="Limpar projeção">×</button>';
+    $('projX').onclick=function(){SEL=null;calc()};
+  }else $('proj').hidden=true;
+  flip(lucro);draw(H,cur,met,M,F,PB,P);
   if(gap===0||!inv){$('kP').textContent='—';$('kPi').textContent=''}
   else if(PB){$('kP').textContent='no mês '+PB;$('kPi').textContent='em '+fd(EV.pago)+', com o lucro novo'}
   else{$('kP').textContent='após '+mes(H);$('kPi').textContent='o lucro novo do período não cobre o investimento'}
@@ -224,17 +245,24 @@ function calc(){
   $('kAi').textContent=gap===0?'':never?(g>0?'nesse ritmo':'sem crescimento, não chega'):'crescendo '+brl(g)+'/mês';
   $('kB').textContent=mes(MM);$('kBi').textContent='crescendo '+brl(gap/MM)+'/mês';
 }
-function draw(H,cur,met,M,F,PB){
-  var sv=$('g'),W=Math.max(300,Math.round(sv.clientWidth||760)),Hh=Math.max(180,Math.round(sv.clientHeight||280));if(!document.documentElement.classList.contains('fit')){W=760;Hh=280}sv.setAttribute('viewBox','0 0 '+W+' '+Hh);var L=58,R=12,T=12,B=30,w=W-L-R,h=Hh-T-B,mx=M*1.08,mn=Math.max(0,F*0.85);if(mx<=mn)mx=mn+1;
+function draw(H,cur,met,M,F,PB,P){
+  var MMx=null;if(P){H=Math.max(2,Math.ceil(P.Ts));cur=P.cur;met=P.met;M=Math.max(M,met(H),cur(H))/1.0;MMx=1}
+  var sv=$('g'),W=Math.max(300,Math.round(sv.clientWidth||760)),Hh=Math.max(180,Math.round(sv.clientHeight||280));if(!document.documentElement.classList.contains('fit')){W=760;Hh=280}sv.setAttribute('viewBox','0 0 '+W+' '+Hh);var L=58,R=12,T=12,B=30,w=W-L-R,h=Hh-T-B,mx=(P?Math.max(M,met(H),cur(H)):M)*1.08,mn=Math.max(0,F*0.85);if(mx<=mn)mx=mn+1;
   var X=function(t){return L+w*t/H},Y=function(v){return T+h*(1-(v-mn)/(mx-mn))},pc=[],pm=[];
   for(var t=0;t<=H;t++){pc.push(X(t).toFixed(1)+','+Y(cur(t)).toFixed(1));pm.push(X(t).toFixed(1)+','+Y(met(t)).toFixed(1))}
-  var s='';for(var i=0;i<=4;i++){var v=mn+(mx-mn)*i/4,y=Y(v);s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="#2a251c"/><text x="'+(L-8)+'" y="'+(y+4)+'" fill="#6b665c" font-size="11" text-anchor="end" font-family="Montserrat" font-weight="600">'+kbrl(v).replace('R$ ','')+'</text>'}
-  var step=H<=12?1:H<=24?3:H<=36?6:12;for(var m=0;m<=H;m+=step)s+='<text x="'+X(m)+'" y="'+(Hh-10)+'" fill="#6b665c" font-size="11" text-anchor="middle" font-family="Montserrat" font-weight="600">'+(m===0?'hoje':m+'m')+'</text>';
+  var s='';for(var i=0;i<=4;i++){var v=mn+(mx-mn)*i/4,y=Y(v);s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="#2a251c"/><text x="'+(L-8)+'" y="'+(y+4)+'" fill="#948b78" font-size="11" text-anchor="end" font-family="Montserrat" font-weight="600">'+kbrl(v).replace('R$ ','')+'</text>'}
+  var step=H<=12?1:H<=24?3:H<=36?6:12;for(var m=0;m<=H;m+=step)s+='<text x="'+X(m)+'" y="'+(Hh-10)+'" fill="#948b78" font-size="11" text-anchor="middle" font-family="Montserrat" font-weight="600">'+(m===0?'hoje':m+'m')+'</text>';
   s+='<polygon points="'+pm.concat(pc.slice().reverse()).join(' ')+'" fill="rgba(212,166,74,.22)"/>';
-  s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(M)+'" y2="'+Y(M)+'" stroke="#f3d58a" stroke-opacity=".5" stroke-dasharray="5 5"/>';
+  var MT=P?META:M;s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(MT)+'" y2="'+Y(MT)+'" stroke="#f3d58a" stroke-opacity=".5" stroke-dasharray="5 5"/>';
   s+='<polyline points="'+pc.join(' ')+'" fill="none" stroke="#c4b99f" stroke-width="3" stroke-linejoin="round"/>';
   s+='<polyline points="'+pm.join(' ')+'" fill="none" stroke="#f3d58a" stroke-width="3.5" stroke-linejoin="round"/>';
-  if(PB){var px=X(PB);s+='<line x1="'+px+'" x2="'+px+'" y1="'+T+'" y2="'+(T+h)+'" stroke="#fff" stroke-opacity=".7" stroke-dasharray="4 4"/><rect x="'+(px-62)+'" y="'+(T+h-30)+'" width="124" height="22" rx="6" fill="#f5f2ea"/><text x="'+px+'" y="'+(T+h-15)+'" fill="#17140f" font-size="11" text-anchor="middle" font-family="Montserrat" font-weight="800">investimento pago</text>'}
+  if(PB&&PB<=H){var px=X(PB);s+='<line x1="'+px+'" x2="'+px+'" y1="'+T+'" y2="'+(T+h)+'" stroke="#fff" stroke-opacity=".7" stroke-dasharray="4 4"/>'+(P?'':'<rect x="'+(px-62)+'" y="'+(T+h-30)+'" width="124" height="22" rx="6" fill="#f5f2ea"/><text x="'+px+'" y="'+(T+h-15)+'" fill="#17140f" font-size="11" text-anchor="middle" font-family="Montserrat" font-weight="800">investimento pago</text>')}
+  if(P){var sx=X(P.Ts),yb=Y(P.met(P.Ts)),ya=Y(P.cur(P.Ts)),lx=Math.min(Math.max(sx,L+92),W-R-92);
+    s+='<line x1="'+sx+'" x2="'+sx+'" y1="'+T+'" y2="'+(T+h)+'" stroke="#d4a64a" stroke-width="2" stroke-dasharray="6 4"/>';
+    s+='<circle cx="'+sx+'" cy="'+yb+'" r="6" fill="#f3d58a" stroke="#17140f" stroke-width="2"/><circle cx="'+sx+'" cy="'+ya+'" r="5" fill="#c4b99f" stroke="#17140f" stroke-width="2"/>';
+    s+='<rect x="'+(lx-90)+'" y="'+(T+2)+'" width="180" height="22" rx="6" fill="#d4a64a"/><text x="'+lx+'" y="'+(T+17)+'" fill="#1a1205" font-size="11.5" text-anchor="middle" font-family="Montserrat" font-weight="800">projeção · '+fd(SEL)+'</text>';
+    var tb=Math.max(T+38,yb-10);s+='<text x="'+(sx-10)+'" y="'+tb+'" fill="#f3d58a" font-size="12.5" text-anchor="end" font-family="Montserrat" font-weight="800">'+kbrl(P.met(P.Ts))+'</text>';
+    s+='<text x="'+(sx-10)+'" y="'+Math.min(T+h-6,ya+18)+'" fill="#c4b99f" font-size="12" text-anchor="end" font-family="Montserrat" font-weight="700">'+kbrl(P.cur(P.Ts))+'</text>'}
   $('g').innerHTML=s}
 $('calPrev').onclick=function(){mv(-1)};$('calNext').onclick=function(){mv(1)};
 var DAY=new Date().toDateString();setInterval(function(){if(new Date().toDateString()!==DAY){DAY=new Date().toDateString();VIEW=null;calc()}},60000);
