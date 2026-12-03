@@ -5,17 +5,17 @@
 <title>Quanto custa esperar · E-commerce Million</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap">
 <style>
-/* Calculadora "quanto custa esperar": Montserrat pesada, branco + vermelho sobre preto azulado, calendário branco com círculos vermelhos, contador estilo placar */
-:root{--bg:#07070d;--bg2:#13131d;--card:#f4f5f8;--ink:#11131c;--mut:#9aa0b0;--soft:#5c6273;--red:#ff2a45;--red2:#ff5468;--line:#262636;--ok:#1fd47a;color-scheme:dark}
+/* Calculadora "quanto custa esperar": Montserrat pesada, preto e dourado da E-commerce Million, calendário creme com círculos dourados, contador estilo placar */
+:root{--bg:#050505;--bg2:#0e0d0b;--card:#f6f2e9;--ink:#17140f;--mut:#a39d91;--soft:#6b665c;--red:#d4a64a;--red2:#f3d58a;--line:#2a251c;--ok:#d4a64a;--gold-d:#9c7426;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(900px 520px at 50% -8%,rgba(255,42,69,.13),transparent 60%),linear-gradient(180deg,#0b0b14,var(--bg) 40%,#14080c);color:#fff;font:500 15px/1.5 Montserrat,system-ui,sans-serif;min-height:100vh}
+body{margin:0;background:radial-gradient(900px 520px at 50% -8%,rgba(212,166,74,.16),transparent 60%),linear-gradient(180deg,#0b0a08,var(--bg) 40%,#0d0a05);color:#fff;font:500 15px/1.5 Montserrat,system-ui,sans-serif;min-height:100vh}
 .num{font-variant-numeric:tabular-nums}
 .wrap{max-width:1120px;margin:0 auto;padding:30px max(16px,env(safe-area-inset-left)) 60px}
 .links{text-align:right}.links a{color:var(--mut);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:7px 13px;font:700 12px Montserrat,sans-serif}.links a:hover{color:#fff;border-color:var(--red)}
 .hero{text-align:center;margin:10px 0 26px}
 .brand{font:800 12px Montserrat,sans-serif;letter-spacing:.24em;color:var(--mut);text-transform:uppercase}
 h1{font:900 clamp(34px,6vw,64px)/1.04 Montserrat,sans-serif;letter-spacing:-.025em;margin:10px 0 0}
-h1 span{color:var(--red);display:block}
+h1 span{display:block;background:linear-gradient(90deg,#9c7426,#f3d58a 55%,#d4a64a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{font:700 clamp(17px,2.2vw,24px)/1.3 Montserrat,sans-serif;margin:16px auto 0;max-width:680px;color:#eef0f5}
 .grid{display:grid;grid-template-columns:330px minmax(0,1fr);gap:20px;align-items:start}
 .grid>*{min-width:0}
@@ -23,30 +23,30 @@ h1 span{color:var(--red);display:block}
 .panel h2{font:800 12px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--red2);margin:0 0 6px}
 label{display:block;font:700 12.5px Montserrat,sans-serif;color:#d9dce6;margin:13px 0 5px}
 label small{font-weight:500;color:var(--soft)}
-.in{display:flex;align-items:center;background:#0b0b13;border:1.5px solid #2c2c3d;border-radius:12px;padding:0 12px}
+.in{display:flex;align-items:center;background:#090807;border:1.5px solid #3a3020;border-radius:12px;padding:0 12px}
 .in:focus-within{border-color:var(--red)}
 .in span{color:var(--soft);font:700 14px Montserrat,sans-serif}
 .in input,.in select{flex:1;min-width:0;width:100%;background:none;border:0;outline:0;color:#fff;font:800 18px Montserrat,sans-serif;padding:11px 6px;text-overflow:ellipsis}
-.in select{padding-left:0;cursor:pointer;font-size:15px}.in select option{background:#13131d}
+.in select{padding-left:0;cursor:pointer;font-size:15px}.in select option{background:#121110}
 .hint{font-size:12px;color:var(--soft);margin-top:4px;font-weight:600}
 [hidden]{display:none!important}
 /* calendário */
-.cal{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.55),0 6px 0 #c9ccd6;position:relative}
-.cal::before,.cal::after{content:"";position:absolute;top:-14px;width:9px;height:30px;border-radius:6px;background:linear-gradient(90deg,#9aa0ad,#e7e9ef,#9aa0ad);z-index:2}
+.cal{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.55),0 6px 0 #b9a77e;position:relative}
+.cal::before,.cal::after{content:"";position:absolute;top:-14px;width:9px;height:30px;border-radius:6px;background:linear-gradient(90deg,#9c7426,#f6dc95,#9c7426);z-index:2}
 .cal::before{left:13%}.cal::after{right:13%}
-.cal-h{background:linear-gradient(180deg,#1b1d2a,#11131c);color:#fff;text-align:center;padding:14px 10px 12px;border-bottom:4px solid var(--red);font:800 16px Montserrat,sans-serif;letter-spacing:.24em}
+.cal-h{background:linear-gradient(180deg,#1a160e,#0b0a08);color:#fff;text-align:center;padding:14px 10px 12px;border-bottom:4px solid var(--red);font:800 16px Montserrat,sans-serif;letter-spacing:.24em}
 .cal-h span{color:var(--mut);letter-spacing:.06em;margin-left:8px}
 .cal-b{padding:16px 16px 18px;display:grid;grid-template-columns:repeat(6,1fr);gap:12px 6px}
 .m{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--ink);position:relative}
 .m small{font:700 11px Montserrat,sans-serif;color:var(--soft);text-transform:lowercase}
 .m b{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 15px Montserrat,sans-serif}
-.m.wait b{border:2.5px solid var(--red);color:var(--ink)}
-.m.done b{color:#b9bdc8}
-.m.meta b{background:var(--ok);color:#fff;box-shadow:0 6px 16px rgba(31,212,122,.45)}
-.m.hoje b{background:var(--red);color:#fff;box-shadow:0 8px 20px rgba(255,42,69,.5);transform:scale(1.12)}
+.m.wait b{border:2.5px solid #c99a45;color:var(--ink)}
+.m.done b{color:#c4b99f}
+.m.meta b{background:linear-gradient(180deg,#f6dc95,#d4a64a 55%,#b88a33);color:#1a1205;box-shadow:0 6px 16px rgba(212,166,74,.55);transform:scale(1.12)}
+.m.hoje b{background:var(--ink);color:var(--red2);border:2.5px solid #c99a45;box-shadow:0 8px 20px rgba(23,20,15,.35)}
 .m .tag{position:absolute;top:58px;white-space:nowrap;background:var(--ink);color:#fff;font:800 11px Montserrat,sans-serif;padding:5px 9px;border-radius:7px;z-index:1}
 .m .tag::before{content:"";position:absolute;top:-5px;left:50%;margin-left:-5px;border:5px solid transparent;border-top:0;border-bottom-color:var(--ink)}
-.m.meta .tag{background:var(--ok)}.m.meta .tag::before{border-bottom-color:var(--ok)}
+.m.meta .tag{background:#b88a33;color:#1a1205}.m.meta .tag::before{border-bottom-color:#b88a33}
 .m.withtag{margin-bottom:26px}
 .cal-n{font:700 12px Montserrat,sans-serif;color:var(--soft);text-align:center;padding:0 14px 14px}
 .q{font:800 clamp(18px,2.4vw,24px)/1.3 Montserrat,sans-serif;text-align:center;margin:24px 0 16px}
@@ -55,9 +55,9 @@ label small{font-weight:500;color:var(--soft)}
 .score .lbl{font:900 18px Montserrat,sans-serif;letter-spacing:.06em;text-align:center}
 .score .lbl small{display:block;font:800 11px Montserrat,sans-serif;letter-spacing:.32em;color:#e9ebf1;margin-top:6px}
 .flip{display:flex;gap:6px;margin-top:6px;justify-content:center}
-.flip i{font-style:normal;min-width:44px;height:60px;padding:0 6px;border-radius:7px;background:linear-gradient(180deg,#fff 50%,#e9eaef 50%);color:var(--ink);display:grid;place-items:center;font:900 40px Montserrat,sans-serif;position:relative;box-shadow:0 4px 0 #b8bcc7}
+.flip i{font-style:normal;min-width:44px;height:60px;padding:0 6px;border-radius:7px;background:linear-gradient(180deg,#fbf8f1 50%,#ece5d6 50%);color:var(--ink);display:grid;place-items:center;font:900 40px Montserrat,sans-serif;position:relative;box-shadow:0 4px 0 #b9a77e}
 .flip i::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:rgba(17,19,28,.55)}
-.flip i.r{background:linear-gradient(180deg,var(--red) 50%,#e81e39 50%);color:#fff;box-shadow:0 4px 0 #a5132a}
+.flip i.r{background:linear-gradient(180deg,#f3d58a 50%,#d4a64a 50%);color:#1a1205;box-shadow:0 4px 0 #8a6420}
 .flip i.s{min-width:auto;background:none;box-shadow:none;color:#fff;padding:0 2px}.flip i.s::after{display:none}
 .vbar{width:3px;height:74px;background:var(--red);border-radius:2px}
 .score .side{font:800 clamp(20px,2.6vw,28px)/1.2 Montserrat,sans-serif}
@@ -66,7 +66,7 @@ label small{font-weight:500;color:var(--soft)}
 .k{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--bg2);text-align:center}
 .k small{display:block;font:800 11px Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
 .k b{display:block;font:900 32px Montserrat,sans-serif;margin-top:2px}.k i{font-style:normal;font:600 12.5px Montserrat,sans-serif;color:var(--mut)}
-.k.bad b{color:var(--red2)}.k.ok b{color:var(--ok)}
+.k.bad b{color:#f5f2ea}.k.ok b{color:var(--red2)}
 .aviso{margin-top:12px;font:500 12.5px/1.5 Montserrat,sans-serif;color:var(--soft)}.aviso b{color:var(--mut)}
 @media (min-width:561px){.m:nth-child(6n) .tag{right:-6px}.m:nth-child(6n) .tag::before{left:auto;right:16px;margin-left:0}.m:nth-child(6n+1) .tag{left:-6px}.m:nth-child(6n+1) .tag::before{left:16px;margin-left:0}}
 @media (max-width:900px){.grid{grid-template-columns:1fr}}
@@ -153,7 +153,7 @@ function calc(){
     else if(k>MM&&k>A){cls+=' done'}
     h+='<div class="'+cls+'"><small>'+L.m+(L.m==='jan'||k===1?' '+String(L.y).slice(2):'')+'</small><b>'+k+'</b>'+tag+'</div>'}
   $('calB').innerHTML=h;
-  $('calN').textContent=gap===0?'O faturamento já está na meta.':never?'No ritmo de hoje, a meta não chega nem em 5 anos. Cada círculo vermelho é um mês esperando.':(A>N?'No ritmo de hoje, a meta só chega no mês '+A+'. ':'')+'Cada círculo vermelho é um mês a mais esperando pelo resultado.';
+  $('calN').textContent=gap===0?'O faturamento já está na meta.':never?'No ritmo de hoje, a meta não chega nem em 5 anos. Cada círculo dourado é um mês esperando.':(A>N?'No ritmo de hoje, a meta só chega no mês '+A+'. ':'')+'Cada círculo dourado é um mês a mais esperando pelo resultado.';
   flip(lucro);
   $('side').innerHTML=kbrl(extra)+' de faturamento<span>'+(inv?mult.toLocaleString('pt-BR',{maximumFractionDigits:1})+'x o investimento de '+brl(inv):'')+'</span>';
   $('kA').textContent=gap===0?'já chegou':never?'+ de 5 anos':mes(mA);
