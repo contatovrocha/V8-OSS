@@ -32,23 +32,23 @@ label small{font-weight:500;color:var(--soft)}
 [hidden]{display:none!important}
 /* calendário */
 .cal{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.55),0 6px 0 #b9a77e;position:relative}
-.cal::before,.cal::after{content:"";position:absolute;top:-14px;width:9px;height:30px;border-radius:6px;background:linear-gradient(90deg,#9c7426,#f6dc95,#9c7426);z-index:2}
+.cal::before,.cal::after{content:"";position:absolute;top:-10px;width:7px;height:22px;border-radius:6px;background:linear-gradient(90deg,#9c7426,#f6dc95,#9c7426);z-index:2}
 .cal::before{left:13%}.cal::after{right:13%}
-.cal-h{background:linear-gradient(180deg,#1a160e,#0b0a08);color:#fff;text-align:center;padding:14px 10px 12px;border-bottom:4px solid var(--red);font:800 16px Montserrat,sans-serif;letter-spacing:.24em}
+.cal-h{background:linear-gradient(180deg,#1a160e,#0b0a08);color:#fff;text-align:center;padding:10px 10px 8px;border-bottom:3px solid var(--red);font:800 13px Montserrat,sans-serif;letter-spacing:.22em}
 .cal-h span{color:var(--mut);letter-spacing:.06em;margin-left:8px}
-.cal-b{padding:16px 16px 18px;display:grid;grid-template-columns:repeat(6,1fr);gap:12px 6px}
+.cal-b{padding:12px 12px 10px;display:grid;grid-template-columns:repeat(12,1fr);gap:8px 2px}
 .m{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--ink);position:relative}
-.m small{font:700 11px Montserrat,sans-serif;color:var(--soft);text-transform:lowercase}
-.m b{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 15px Montserrat,sans-serif}
-.m.wait b{border:2.5px solid #c99a45;color:var(--ink)}
+.m small{font:700 9.5px Montserrat,sans-serif;color:var(--soft);text-transform:lowercase}
+.m b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 11.5px Montserrat,sans-serif}
+.m.wait b{border:2px solid #c99a45;color:var(--ink)}
 .m.done b{color:#c4b99f}
 .m.meta b{background:linear-gradient(180deg,#f6dc95,#d4a64a 55%,#b88a33);color:#1a1205;box-shadow:0 6px 16px rgba(212,166,74,.55);transform:scale(1.12)}
 .m.hoje b{background:var(--ink);color:var(--red2);border:2.5px solid #c99a45;box-shadow:0 8px 20px rgba(23,20,15,.35)}
-.m .tag{position:absolute;top:58px;white-space:nowrap;background:var(--ink);color:#fff;font:800 11px Montserrat,sans-serif;padding:5px 9px;border-radius:7px;z-index:1}
+.m .tag{position:absolute;top:46px;white-space:nowrap;background:var(--ink);color:#fff;font:800 9.5px Montserrat,sans-serif;padding:3px 7px;border-radius:6px;z-index:1}
 .m .tag::before{content:"";position:absolute;top:-5px;left:50%;margin-left:-5px;border:5px solid transparent;border-top:0;border-bottom-color:var(--ink)}
 .m.meta .tag{background:#b88a33;color:#1a1205}.m.meta .tag::before{border-bottom-color:#b88a33}
-.m.withtag{margin-bottom:26px}
-.cal-n{font:700 12px Montserrat,sans-serif;color:var(--soft);text-align:center;padding:0 14px 14px}
+.m.withtag{margin-bottom:20px}
+.cal-n{font:700 11px Montserrat,sans-serif;color:var(--soft);text-align:center;padding:0 12px 10px}
 .q{font:800 clamp(18px,2.4vw,24px)/1.3 Montserrat,sans-serif;text-align:center;margin:24px 0 16px}
 /* placar */
 .score{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap}
@@ -62,15 +62,18 @@ label small{font-weight:500;color:var(--soft)}
 .vbar{width:3px;height:74px;background:var(--red);border-radius:2px}
 .score .side{font:800 clamp(20px,2.6vw,28px)/1.2 Montserrat,sans-serif}
 .score .side span{display:block;font:700 14px Montserrat,sans-serif;color:var(--mut);margin-top:4px}
-.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.k.pay{border-color:#6d5a2e;background:rgba(212,166,74,.08)}.k.pay b{color:var(--red2)}
+.chart{margin:16px 0 26px;border:1px solid var(--line);border-radius:16px;background:var(--bg2);padding:10px 12px 4px}.chart svg{display:block;width:100%;height:auto}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font:600 12px Montserrat,sans-serif;color:var(--mut);padding:4px 4px 6px}.leg i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
 .k{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--bg2);text-align:center}
 .k small{display:block;font:800 11px Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
 .k b{display:block;font:900 32px Montserrat,sans-serif;margin-top:2px}.k i{font-style:normal;font:600 12.5px Montserrat,sans-serif;color:var(--mut)}
 .k.bad b{color:#f5f2ea}.k.ok b{color:var(--red2)}
 .aviso{margin-top:12px;font:500 12.5px/1.5 Montserrat,sans-serif;color:var(--soft)}.aviso b{color:var(--mut)}
-@media (min-width:561px){.m:nth-child(6n) .tag{right:-6px}.m:nth-child(6n) .tag::before{left:auto;right:16px;margin-left:0}.m:nth-child(6n+1) .tag{left:-6px}.m:nth-child(6n+1) .tag::before{left:16px;margin-left:0}}
+@media (min-width:561px){.m:nth-child(12n) .tag,.m:nth-child(12n-1) .tag{right:-2px}.m:nth-child(12n) .tag::before,.m:nth-child(12n-1) .tag::before{left:auto;right:10px;margin-left:0}.m:nth-child(12n+1) .tag,.m:nth-child(12n+2) .tag{left:-2px}.m:nth-child(12n+1) .tag::before,.m:nth-child(12n+2) .tag::before{left:10px;margin-left:0}}
 @media (max-width:900px){.grid{grid-template-columns:1fr}}
-@media (max-width:560px){.cal-h{font-size:13px;letter-spacing:.14em}.cal-h span{display:none}.m .tag{font-size:10px;padding:4px 7px}.m:nth-child(4n) .tag{right:-4px}.m:nth-child(4n) .tag::before{left:auto;right:16px;margin-left:0}.m:nth-child(4n+1) .tag{left:-4px}.m:nth-child(4n+1) .tag::before{left:16px;margin-left:0}.cal-b{grid-template-columns:repeat(4,1fr)}.m b{width:40px;height:40px;font-size:14px}.flip i{min-width:34px;height:48px;font-size:30px}.vbar{display:none}.kpis{grid-template-columns:1fr}}
+@media (max-width:560px){.cal-h{font-size:13px;letter-spacing:.14em}.cal-h span{display:none}.m:nth-child(6n) .tag,.m:nth-child(6n-1) .tag{right:-2px}.m:nth-child(6n) .tag::before,.m:nth-child(6n-1) .tag::before{left:auto;right:10px;margin-left:0}.m:nth-child(6n+1) .tag,.m:nth-child(6n+2) .tag{left:-2px}.m:nth-child(6n+1) .tag::before,.m:nth-child(6n+2) .tag::before{left:10px;margin-left:0}.cal-b{grid-template-columns:repeat(4,1fr)}.m b{width:40px;height:40px;font-size:14px}.flip i{min-width:34px;height:48px;font-size:30px}.vbar{display:none}.kpis{grid-template-columns:1fr}}
 </style></head><body>
 <div class="wrap">
   <header class="hero">
@@ -101,12 +104,7 @@ label small{font-weight:500;color:var(--soft)}
     </form>
 
     <section>
-      <div class="cal">
-        <div class="cal-h" id="calH">SUA LINHA DO TEMPO</div>
-        <div class="cal-b num" id="calB"></div>
-        <div class="cal-n" id="calN"></div>
-      </div>
-      <p class="q">Quanto lucro fica na mesa enquanto você espera?</p>
+      <p class="q" style="margin-top:0">Quanto lucro fica na mesa enquanto você espera?</p>
       <div class="score num">
         <div class="lbl">LUCRO NA MESA<div class="flip" id="flip"></div><small>ESPERANDO NO RITMO DE HOJE</small></div>
         <div class="vbar"></div>
@@ -115,8 +113,18 @@ label small{font-weight:500;color:var(--soft)}
       <div class="kpis num">
         <div class="k bad"><small>No ritmo de hoje</small><b id="kA">—</b><i id="kAi"></i></div>
         <div class="k ok"><small>Com o método</small><b id="kB">—</b><i id="kBi"></i></div>
+        <div class="k pay"><small>Investimento se paga</small><b id="kP">—</b><i id="kPi"></i></div>
       </div>
-      <p class="aviso"><b>Como a conta é feita:</b> o faturamento cresce em linha reta até a meta, no ritmo de hoje e no prazo do método, e para na meta. A diferença entre os dois caminhos, mês a mês, é o faturamento que se perde esperando; vezes a margem, é o lucro. O prazo com o método é a meta do plano, uma simulação, e não uma garantia de resultado.</p>
+      <div class="chart">
+        <div class="leg"><span><i style="background:#c4b99f"></i>Ritmo de hoje</span><span><i style="background:#f3d58a"></i>Com o método</span><span><i style="background:#f3d58a;opacity:.5"></i>Meta</span><span><i style="background:rgba(212,166,74,.35);height:10px"></i>Faturamento que se perde esperando</span><span><i style="background:#fff;opacity:.7"></i>Investimento pago</span></div>
+        <svg id="g" viewBox="0 0 760 280" role="img" aria-label="Gráfico do faturamento mês a mês no ritmo de hoje e com o método"></svg>
+      </div>
+      <div class="cal">
+        <div class="cal-h" id="calH">SUA LINHA DO TEMPO</div>
+        <div class="cal-b num" id="calB"></div>
+        <div class="cal-n" id="calN"></div>
+      </div>
+      <p class="aviso"><b>Como a conta é feita:</b> o faturamento cresce em linha reta até a meta, no ritmo de hoje e no prazo do método, e para na meta. A diferença entre os dois caminhos, mês a mês, é o faturamento que se perde esperando; vezes a margem, é o lucro. O mês em que o investimento se paga é quando esse lucro novo, somado mês a mês, chega no valor investido. O prazo com o método é a meta do plano, uma simulação, e não uma garantia de resultado.</p>
     </section>
   </div>
 </div>
@@ -141,8 +149,9 @@ function calc(){
   var cur=function(t){return Math.min(M,F+g*t)},met=function(t){return Math.min(M,F+gap*Math.min(1,t/MM))};
   var extra=0;for(var t=1;t<=H;t++)extra+=Math.max(0,met(t)-cur(t));
   var lucro=extra*mg,mult=inv>0?lucro/inv:0;
+  var acc=0,PB=0;if(inv>0&&mg>0){for(var u=1;u<=H;u++){acc+=Math.max(0,met(u)-cur(u))*mg;if(acc>=inv){PB=u;break}}}
   // calendário de meses a partir do mês que vem
-  var d=new Date(),y0=d.getFullYear(),m0=d.getMonth(),N=Math.min(SHOW,Math.max(MM,never?SHOW:A));N=Math.ceil(N/6)*6;
+  var d=new Date(),y0=d.getFullYear(),m0=d.getMonth(),N=Math.min(SHOW,Math.max(MM,never?SHOW:A));N=Math.ceil(N/12)*12;
   var lab=function(k){var mm=(m0+k)%12,yy=y0+Math.floor((m0+k)/12);return {m:MES[mm],y:yy}};
   var a=lab(1),z=lab(N);$('calH').innerHTML=(a.m+' '+a.y+' — '+z.m+' '+z.y).toUpperCase()+'<span>· '+N+' meses</span>';
   var h='';for(var k=1;k<=N;k++){var L=lab(k),cls='m',tag='';
@@ -154,12 +163,27 @@ function calc(){
     h+='<div class="'+cls+'"><small>'+L.m+(L.m==='jan'||k===1?' '+String(L.y).slice(2):'')+'</small><b>'+k+'</b>'+tag+'</div>'}
   $('calB').innerHTML=h;
   $('calN').textContent=gap===0?'O faturamento já está na meta.':never?'No ritmo de hoje, a meta não chega nem em 5 anos. Cada círculo dourado é um mês esperando.':(A>N?'No ritmo de hoje, a meta só chega no mês '+A+'. ':'')+'Cada círculo dourado é um mês a mais esperando pelo resultado.';
-  flip(lucro);
+  flip(lucro);draw(H,cur,met,M,F,PB);
+  if(gap===0||!inv){$('kP').textContent='—';$('kPi').textContent=''}
+  else if(PB){var L2=lab(PB);$('kP').textContent='no mês '+PB;$('kPi').textContent='em '+L2.m+'/'+String(L2.y).slice(2)+', com o lucro novo'}
+  else{$('kP').textContent='após '+mes(H);$('kPi').textContent='o lucro novo do período não cobre o investimento'}
   $('side').innerHTML=kbrl(extra)+' de faturamento<span>'+(inv?mult.toLocaleString('pt-BR',{maximumFractionDigits:1})+'x o investimento de '+brl(inv):'')+'</span>';
   $('kA').textContent=gap===0?'já chegou':never?'+ de 5 anos':mes(mA);
   $('kAi').textContent=gap===0?'':never?(g>0?'nesse ritmo':'sem crescimento, não chega'):'crescendo '+brl(g)+'/mês';
   $('kB').textContent=mes(MM);$('kBi').textContent='crescendo '+brl(gap/MM)+'/mês';
 }
+function draw(H,cur,met,M,F,PB){
+  var W=760,Hh=280,L=58,R=12,T=12,B=30,w=W-L-R,h=Hh-T-B,mx=M*1.08,mn=Math.max(0,F*0.85);if(mx<=mn)mx=mn+1;
+  var X=function(t){return L+w*t/H},Y=function(v){return T+h*(1-(v-mn)/(mx-mn))},pc=[],pm=[];
+  for(var t=0;t<=H;t++){pc.push(X(t).toFixed(1)+','+Y(cur(t)).toFixed(1));pm.push(X(t).toFixed(1)+','+Y(met(t)).toFixed(1))}
+  var s='';for(var i=0;i<=4;i++){var v=mn+(mx-mn)*i/4,y=Y(v);s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="#2a251c"/><text x="'+(L-8)+'" y="'+(y+4)+'" fill="#6b665c" font-size="11" text-anchor="end" font-family="Montserrat" font-weight="600">'+kbrl(v).replace('R$ ','')+'</text>'}
+  var step=H<=12?1:H<=24?3:H<=36?6:12;for(var m=0;m<=H;m+=step)s+='<text x="'+X(m)+'" y="'+(Hh-10)+'" fill="#6b665c" font-size="11" text-anchor="middle" font-family="Montserrat" font-weight="600">'+(m===0?'hoje':m+'m')+'</text>';
+  s+='<polygon points="'+pm.concat(pc.slice().reverse()).join(' ')+'" fill="rgba(212,166,74,.22)"/>';
+  s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(M)+'" y2="'+Y(M)+'" stroke="#f3d58a" stroke-opacity=".5" stroke-dasharray="5 5"/>';
+  s+='<polyline points="'+pc.join(' ')+'" fill="none" stroke="#c4b99f" stroke-width="3" stroke-linejoin="round"/>';
+  s+='<polyline points="'+pm.join(' ')+'" fill="none" stroke="#f3d58a" stroke-width="3.5" stroke-linejoin="round"/>';
+  if(PB){var px=X(PB);s+='<line x1="'+px+'" x2="'+px+'" y1="'+T+'" y2="'+(T+h)+'" stroke="#fff" stroke-opacity=".7" stroke-dasharray="4 4"/><rect x="'+(px-62)+'" y="'+(T+h-30)+'" width="124" height="22" rx="6" fill="#f5f2ea"/><text x="'+px+'" y="'+(T+h-15)+'" fill="#17140f" font-size="11" text-anchor="middle" font-family="Montserrat" font-weight="800">investimento pago</text>'}
+  $('g').innerHTML=s}
 document.querySelectorAll('input,select').forEach(function(e){e.addEventListener('input',calc)});
 calc();
 })();
