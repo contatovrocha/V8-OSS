@@ -132,16 +132,16 @@ html:not(.fit) .chart{margin:0}
       <label for="marg">Margem de lucro</label>
       <div class="in"><input id="marg" class="num" inputmode="decimal" value="15"><span>%</span></div>
       <h2 style="margin-top:22px">Com a E-commerce Million</h2>
-      <label for="mm">Meses para chegar na meta com o método</label>
-      <div class="in"><input id="mm" class="num" inputmode="numeric" value="12"><span>meses</span></div>
-      <div class="hint">Prazo definido no seu plano de crescimento.</div>
+      <label for="kx">Crescimento dos mentorados <small>em 6 meses</small></label>
+      <div class="in"><select id="kx"><option value="2" selected>2x · conservador</option><option value="2.5">2,5x · média</option><option value="3">3x · acima da média</option></select></div>
+      <div class="hint" id="kxH">Nossos mentorados crescem de 2 a 3 vezes em 6 meses.</div>
       <label for="invSel">Investimento</label>
       <div class="in"><span>R$</span><select id="invSel"><option value="11290">11.290 · Mentoria Start E-commerce Pro</option><option value="57800" selected>57.800 · Consultoria Marketplaces</option><option value="98000">98.000 · Business Pro 360</option><option value="x">Outro valor</option></select></div>
       <div class="in" id="invBox" style="margin-top:8px" hidden><span>R$</span><input id="inv" class="num" inputmode="numeric" value="57.800"></div>
     </form>
     <section class="mid">
       <div class="score num">
-        <div class="lbl">LUCRO NA MESA<div class="flip" id="flip"></div><small>ESPERANDO NO RITMO DE HOJE</small></div>
+        <div class="lbl">LUCRO NA MESA<div class="flip" id="flip"></div><small>EM 12 MESES NO RITMO DE HOJE</small></div>
         <div class="vbar"></div>
         <div class="side" id="side"></div>
       </div>
@@ -152,7 +152,7 @@ html:not(.fit) .chart{margin:0}
       </div>
       <div class="chart">
         <div class="proj" id="proj" hidden></div>
-        <div class="leg"><span><i style="background:#c4b99f"></i>Ritmo de hoje</span><span><i style="background:#f3d58a"></i>Com o método</span><span><i style="background:#f3d58a;opacity:.5"></i>Meta</span><span><i style="background:rgba(212,166,74,.35);height:10px"></i>Faturamento que se perde</span><span><i style="background:#fff;opacity:.7"></i>Investimento pago</span></div>
+        <div class="leg"><span><i style="background:#c4b99f"></i>Ritmo de hoje</span><span><i style="background:#f3d58a"></i>Com o método</span><span><i style="background:#f3d58a;opacity:.5"></i>Meta</span><span><i style="background:rgba(212,166,74,.35);height:10px"></i>Faturamento que se perde em 12 meses</span><span><i style="background:#fff;opacity:.7"></i>Investimento pago</span></div>
         <svg id="g" viewBox="0 0 760 280" role="img" aria-label="Gráfico do faturamento mês a mês no ritmo de hoje e com o método"></svg>
       </div>
     </section>
@@ -164,7 +164,7 @@ html:not(.fit) .chart{margin:0}
         <div class="jump" id="jump"></div>
         <div class="cal-n" id="calN"></div>
       </div>
-      <p class="aviso"><b>Como a conta é feita:</b> o faturamento cresce em linha reta até a meta, no ritmo de hoje e no prazo do método, e para na meta. A diferença entre os dois caminhos, mês a mês, é o faturamento que se perde esperando; vezes a margem, é o lucro. O mês em que o investimento se paga é quando esse lucro novo, somado mês a mês, chega no valor investido. Ao tocar numa data futura, o gráfico projeta até ela com o mesmo investimento: depois da meta, o método segue crescendo 8% ao mês, média conservadora dos nossos mentorados. O prazo com o método é a meta do plano, uma simulação, e não uma garantia de resultado.</p>
+      <p class="aviso"><b>Como a conta é feita:</b> no ritmo de hoje, o faturamento segue crescendo o mesmo valor por mês dos últimos 6 meses. Com o método, ele multiplica de 2 a 3 vezes em 6 meses, como a média dos nossos mentorados, e depois mantém o ganho médio desses 6 meses. O lucro na mesa é a diferença entre os dois caminhos nos 12 meses do programa, vezes a margem. O investimento se paga quando esse lucro novo, somado mês a mês, chega no valor investido. Tocando numa data futura, o gráfico projeta até ela com o mesmo investimento. É uma simulação com base nos resultados dos mentorados, não uma garantia de resultado.</p>
     </section>
   </div>
 </div>
@@ -178,7 +178,7 @@ var mes=function(n){n=Math.ceil(n);return n+' '+(n===1?'mês':'meses')};
 var MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 ['fat','cres','meta','inv'].forEach(function(i){$(i).addEventListener('blur',function(){var v=num(i);$(i).value=v?v.toLocaleString('pt-BR'):''})});
 $('invSel').onchange=function(){$('invBox').hidden=this.value!=='x';calc()};
-var META=0,CAP=60,ESC=0.08,SEL=null,EV={},VIEW=null,MESL=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+var META=0,CAP=60,WIN=12,SEL=null,EV={},VIEW=null,MESL=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 var same=function(a,b){return a&&b&&a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate()};
 var fd=function(x){return x?String(x.getDate()).padStart(2,'0')+'/'+String(x.getMonth()+1).padStart(2,'0')+'/'+x.getFullYear():''};
 function renderCal(){
@@ -208,61 +208,62 @@ function mv(n){VIEW.m+=n;if(VIEW.m<0){VIEW.m=11;VIEW.y--}if(VIEW.m>11){VIEW.m=0;
 function flip(v){var t=Math.round(v),s;if(t>=1e6){s=(t/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1});s=s+'M'}else if(t>=1e3){s=Math.round(t/1e3)+'K'}else s=String(t);
   var h='<i class="s">R$</i>';s.split('').forEach(function(c){h+=(c==='K'||c==='M')?'<i class="r">'+c+'</i>':c===','?'<i class="s">,</i>':'<i>'+c+'</i>'});$('flip').innerHTML=h}
 function calc(){
-  var F=num('fat'),C=num('cres'),M=num('meta'),mg=num('marg')/100,MM=Math.max(1,Math.round(num('mm'))),inv=$('invSel').value==='x'?num('inv'):+$('invSel').value;
+  var F=num('fat'),C=num('cres'),M=num('meta'),mg=num('marg')/100,K=+$('kx').value||2,inv=$('invSel').value==='x'?num('inv'):+$('invSel').value;
   var g=C/6,gap=Math.max(0,M-F);META=M;$('cresH').textContent='Ritmo atual: '+brl(g)+' por mês';
-  var mA=g>0?gap/g:Infinity,never=!(mA<=CAP),A=never?CAP+1:Math.ceil(mA);
-  var H=Math.max(Math.min(CAP,never?CAP:A),MM);
-  var cur=function(t){return Math.min(M,F+g*t)},met=function(t){return Math.min(M,F+gap*Math.min(1,t/MM))};
-  var extra=0;for(var t=1;t<=H;t++)extra+=Math.max(0,met(t)-cur(t));
+  // ritmo de hoje: segue crescendo o mesmo valor por mês
+  var cur=function(t){return F+g*t};
+  // com o método: multiplica por K em 6 meses (média dos mentorados) e depois mantém o ganho médio mensal desses 6 meses
+  var F6=F*K,gm=(F6-F)/6,met=function(t){return t<=6?F*Math.pow(K,t/6):F6+gm*(t-6)};
+  var mA=g>0?gap/g:Infinity,never=!(mA<=CAP);
+  var mB=gap===0?0:F<=0?Infinity:M<=F6?6*Math.log(M/F)/Math.log(K):6+(M-F6)/gm;
+  var extra=0;for(var t=1;t<=WIN;t++)extra+=Math.max(0,met(t)-cur(t));
   var lucro=extra*mg,mult=inv>0?lucro/inv:0;
-  var acc=0,PB=0;if(inv>0&&mg>0){for(var u=1;u<=H;u++){acc+=Math.max(0,met(u)-cur(u))*mg;if(acc>=inv){PB=u;break}}}
-  // calendário vivo: mês real, dia de hoje e as datas da meta
+  var acc=0,PB=0;if(inv>0&&mg>0){for(var u=1;u<=CAP;u++){acc+=Math.max(0,met(u)-cur(u))*mg;if(acc>=inv){PB=u;break}}}
+  var H=Math.max(WIN,Math.min(24,isFinite(mB)?Math.ceil(mB):WIN),PB&&PB<=24?PB:0);
   var T0=new Date();T0.setHours(0,0,0,0);
   var addM=function(n){var x=new Date(T0);var dd=x.getDate();x.setDate(1);x.setMonth(x.getMonth()+n);x.setDate(Math.min(dd,new Date(x.getFullYear(),x.getMonth()+1,0).getDate()));return x};
-  EV={hoje:T0,metodo:gap?addM(MM):null,ritmo:(gap&&!never)?new Date(T0.getTime()+Math.round(mA*30.4375)*864e5):null,pago:(gap&&PB)?addM(PB):null,never:never};
+  var addF=function(n){return new Date(T0.getTime()+Math.round(n*30.4375)*864e5)};
+  EV={hoje:T0,metodo:(gap&&isFinite(mB))?addF(mB):null,ritmo:(gap&&!never)?addF(mA):null,pago:PB?addM(PB):null,never:never};
   if(VIEW===null)VIEW={y:T0.getFullYear(),m:T0.getMonth()};
   renderCal();
   var P=null;
   if(SEL&&SEL<=T0)SEL=null;
-  if(SEL){var Ts=(SEL-T0)/864e5/30.4375,
-    curP=function(t){return F+g*t},
-    metP=function(t){return t<=MM?met(t):M*Math.pow(1+ESC,t-MM)},
-    fA=curP(Ts),fB=gap?metP(Ts):F*Math.pow(1+ESC,Ts),ex=0;
-    if(!gap)metP=function(t){return F*Math.pow(1+ESC,t)};
-    for(var q=1;q<=Math.floor(Ts);q++)ex+=Math.max(0,metP(q)-curP(q));
-    ex+=Math.max(0,metP(Ts)-curP(Ts))*(Ts-Math.floor(Ts));
-    P={Ts:Ts,cur:curP,met:metP,fA:fA,fB:fB,luc:ex*mg};
+  if(SEL){var Ts=(SEL-T0)/864e5/30.4375,ex=0;
+    for(var q=1;q<=Math.floor(Ts);q++)ex+=Math.max(0,met(q)-cur(q));
+    ex+=Math.max(0,met(Ts)-cur(Ts))*(Ts-Math.floor(Ts));
+    P={Ts:Ts,luc:ex*mg};
     $('proj').hidden=false;
-    $('proj').innerHTML='<span>Em <b>'+fd(SEL)+'</b></span><span>Método <b>'+kbrl(fB)+'/mês</b></span><span>Ritmo de hoje <b>'+kbrl(fA)+'/mês</b></span><span>Lucro a mais <b>'+kbrl(P.luc)+'</b></span><button type="button" class="x" id="projX" aria-label="Limpar projeção">×</button>';
+    $('proj').innerHTML='<span>Em <b>'+fd(SEL)+'</b></span><span>Método <b>'+kbrl(met(Ts))+'/mês</b></span><span>Ritmo de hoje <b>'+kbrl(cur(Ts))+'/mês</b></span><span>Lucro a mais <b>'+kbrl(P.luc)+'</b></span><button type="button" class="x" id="projX" aria-label="Limpar projeção">×</button>';
     $('projX').onclick=function(){SEL=null;calc()};
   }else $('proj').hidden=true;
   flip(lucro);draw(H,cur,met,M,F,PB,P);
-  if(gap===0||!inv){$('kP').textContent='—';$('kPi').textContent=''}
+  $('kxH').textContent='De '+kbrl(F)+' para '+kbrl(F6)+' por mês em 6 meses. Nossos mentorados crescem de 2 a 3 vezes.';
+  if(!inv||mg<=0){$('kP').textContent='—';$('kPi').textContent=''}
   else if(PB){$('kP').textContent='no mês '+PB;$('kPi').textContent='em '+fd(EV.pago)+', com o lucro novo'}
-  else{$('kP').textContent='após '+mes(H);$('kPi').textContent='o lucro novo do período não cobre o investimento'}
-  $('side').innerHTML=kbrl(extra)+' de faturamento<span>'+(inv?mult.toLocaleString('pt-BR',{maximumFractionDigits:1})+'x o investimento de '+brl(inv):'')+'</span>';
+  else{$('kP').textContent='+ de 5 anos';$('kPi').textContent='o lucro novo não cobre o investimento'}
+  $('side').innerHTML='+'+kbrl(extra)+' de faturamento<span>'+(inv?'lucro de '+mult.toLocaleString('pt-BR',{maximumFractionDigits:1})+'x o investimento de '+brl(inv)+' em 12 meses':'')+'</span>';
   $('kA').textContent=gap===0?'já chegou':never?'+ de 5 anos':mes(mA);
   $('kAi').textContent=gap===0?'':never?(g>0?'nesse ritmo':'sem crescimento, não chega'):'crescendo '+brl(g)+'/mês';
-  $('kB').textContent=mes(MM);$('kBi').textContent='crescendo '+brl(gap/MM)+'/mês';
+  $('kB').textContent=gap===0?'já chegou':isFinite(mB)?mes(mB):'—';$('kBi').textContent=K.toLocaleString('pt-BR')+'x em 6 meses, como os mentorados';
 }
 function draw(H,cur,met,M,F,PB,P){
-  var MMx=null;if(P){H=Math.max(2,Math.ceil(P.Ts));cur=P.cur;met=P.met;M=Math.max(M,met(H),cur(H))/1.0;MMx=1}
-  var sv=$('g'),W=Math.max(300,Math.round(sv.clientWidth||760)),Hh=Math.max(180,Math.round(sv.clientHeight||280));if(!document.documentElement.classList.contains('fit')){W=760;Hh=280}sv.setAttribute('viewBox','0 0 '+W+' '+Hh);var L=58,R=12,T=12,B=30,w=W-L-R,h=Hh-T-B,mx=(P?Math.max(M,met(H),cur(H)):M)*1.08,mn=Math.max(0,F*0.85);if(mx<=mn)mx=mn+1;
+  if(P)H=Math.max(2,Math.ceil(P.Ts));var SH=Math.min(H,WIN);
+  var sv=$('g'),W=Math.max(300,Math.round(sv.clientWidth||760)),Hh=Math.max(180,Math.round(sv.clientHeight||280));if(!document.documentElement.classList.contains('fit')){W=760;Hh=280}sv.setAttribute('viewBox','0 0 '+W+' '+Hh);var L=58,R=12,T=12,B=30,w=W-L-R,h=Hh-T-B,mx=Math.max(M,met(H),cur(H))*1.08,mn=Math.max(0,F*0.85);if(mx<=mn)mx=mn+1;
   var X=function(t){return L+w*t/H},Y=function(v){return T+h*(1-(v-mn)/(mx-mn))},pc=[],pm=[];
-  for(var t=0;t<=H;t++){pc.push(X(t).toFixed(1)+','+Y(cur(t)).toFixed(1));pm.push(X(t).toFixed(1)+','+Y(met(t)).toFixed(1))}
+  var ac=[],am=[];for(var t=0;t<=H;t++){if(t<=SH){ac.push(X(t).toFixed(1)+','+Y(cur(t)).toFixed(1));am.push(X(t).toFixed(1)+','+Y(met(t)).toFixed(1))}pc.push(X(t).toFixed(1)+','+Y(cur(t)).toFixed(1));pm.push(X(t).toFixed(1)+','+Y(met(t)).toFixed(1))}
   var s='';for(var i=0;i<=4;i++){var v=mn+(mx-mn)*i/4,y=Y(v);s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="#2a251c"/><text x="'+(L-8)+'" y="'+(y+4)+'" fill="#948b78" font-size="11" text-anchor="end" font-family="Montserrat" font-weight="600">'+kbrl(v).replace('R$ ','')+'</text>'}
-  var step=H<=12?1:H<=24?3:H<=36?6:12;for(var m=0;m<=H;m+=step)s+='<text x="'+X(m)+'" y="'+(Hh-10)+'" fill="#948b78" font-size="11" text-anchor="middle" font-family="Montserrat" font-weight="600">'+(m===0?'hoje':m+'m')+'</text>';
-  s+='<polygon points="'+pm.concat(pc.slice().reverse()).join(' ')+'" fill="rgba(212,166,74,.22)"/>';
-  var MT=P?META:M;s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(MT)+'" y2="'+Y(MT)+'" stroke="#f3d58a" stroke-opacity=".5" stroke-dasharray="5 5"/>';
+  var step=H<=12?1:H<=18?2:H<=24?3:H<=36?6:12;for(var m=0;m<=H;m+=step)s+='<text x="'+X(m)+'" y="'+(Hh-10)+'" fill="#948b78" font-size="11" text-anchor="middle" font-family="Montserrat" font-weight="600">'+(m===0?'hoje':m+'m')+'</text>';
+  s+='<polygon points="'+am.concat(ac.slice().reverse()).join(' ')+'" fill="rgba(212,166,74,.22)"/>';if(H>WIN){var wx=X(WIN);s+='<line x1="'+wx+'" x2="'+wx+'" y1="'+T+'" y2="'+(T+h)+'" stroke="#948b78" stroke-dasharray="2 4"/><text x="'+(wx-6)+'" y="'+(T+12)+'" fill="#948b78" font-size="11" text-anchor="end" font-family="Montserrat" font-weight="700">12 meses</text>'}
+  var MT=META;s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(MT)+'" y2="'+Y(MT)+'" stroke="#f3d58a" stroke-opacity=".5" stroke-dasharray="5 5"/>';
   s+='<polyline points="'+pc.join(' ')+'" fill="none" stroke="#c4b99f" stroke-width="3" stroke-linejoin="round"/>';
   s+='<polyline points="'+pm.join(' ')+'" fill="none" stroke="#f3d58a" stroke-width="3.5" stroke-linejoin="round"/>';
   if(PB&&PB<=H){var px=X(PB);s+='<line x1="'+px+'" x2="'+px+'" y1="'+T+'" y2="'+(T+h)+'" stroke="#fff" stroke-opacity=".7" stroke-dasharray="4 4"/>'+(P?'':'<rect x="'+(px-62)+'" y="'+(T+h-30)+'" width="124" height="22" rx="6" fill="#f5f2ea"/><text x="'+px+'" y="'+(T+h-15)+'" fill="#17140f" font-size="11" text-anchor="middle" font-family="Montserrat" font-weight="800">investimento pago</text>')}
-  if(P){var sx=X(P.Ts),yb=Y(P.met(P.Ts)),ya=Y(P.cur(P.Ts)),lx=Math.min(Math.max(sx,L+92),W-R-92);
+  if(P){var sx=X(P.Ts),yb=Y(met(P.Ts)),ya=Y(cur(P.Ts)),lx=Math.min(Math.max(sx,L+92),W-R-92);
     s+='<line x1="'+sx+'" x2="'+sx+'" y1="'+T+'" y2="'+(T+h)+'" stroke="#d4a64a" stroke-width="2" stroke-dasharray="6 4"/>';
     s+='<circle cx="'+sx+'" cy="'+yb+'" r="6" fill="#f3d58a" stroke="#17140f" stroke-width="2"/><circle cx="'+sx+'" cy="'+ya+'" r="5" fill="#c4b99f" stroke="#17140f" stroke-width="2"/>';
     s+='<rect x="'+(lx-90)+'" y="'+(T+2)+'" width="180" height="22" rx="6" fill="#d4a64a"/><text x="'+lx+'" y="'+(T+17)+'" fill="#1a1205" font-size="11.5" text-anchor="middle" font-family="Montserrat" font-weight="800">projeção · '+fd(SEL)+'</text>';
-    var tb=Math.max(T+38,yb-10);s+='<text x="'+(sx-10)+'" y="'+tb+'" fill="#f3d58a" font-size="12.5" text-anchor="end" font-family="Montserrat" font-weight="800">'+kbrl(P.met(P.Ts))+'</text>';
-    s+='<text x="'+(sx-10)+'" y="'+Math.min(T+h-6,ya+18)+'" fill="#c4b99f" font-size="12" text-anchor="end" font-family="Montserrat" font-weight="700">'+kbrl(P.cur(P.Ts))+'</text>'}
+    var tb=Math.max(T+38,yb-10);s+='<text x="'+(sx-10)+'" y="'+tb+'" fill="#f3d58a" font-size="12.5" text-anchor="end" font-family="Montserrat" font-weight="800">'+kbrl(met(P.Ts))+'</text>';
+    s+='<text x="'+(sx-10)+'" y="'+Math.min(T+h-6,ya+18)+'" fill="#c4b99f" font-size="12" text-anchor="end" font-family="Montserrat" font-weight="700">'+kbrl(cur(P.Ts))+'</text>'}
   $('g').innerHTML=s}
 $('calPrev').onclick=function(){mv(-1)};$('calNext').onclick=function(){mv(1)};
 var DAY=new Date().toDateString();setInterval(function(){if(new Date().toDateString()!==DAY){DAY=new Date().toDateString();VIEW=null;calc()}},60000);
