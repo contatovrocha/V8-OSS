@@ -81,14 +81,41 @@ label small{font-weight:500;color:var(--soft)}
 .aviso{margin-top:12px;font:500 12.5px/1.5 Montserrat,sans-serif;color:var(--soft)}.aviso b{color:var(--mut)}
 @media (max-width:900px){.grid{grid-template-columns:1fr}}
 @media (max-width:560px){.cal-h{font-size:13px;letter-spacing:.14em}.cal-b,.cal-w{padding-left:6px;padding-right:6px}.d b{width:32px;height:32px;font-size:13px}.d .tag{font-size:9px;padding:3px 6px}.flip i{min-width:34px;height:48px;font-size:30px}.vbar{display:none}.kpis{grid-template-columns:1fr}}
+
+/* ===== tela única 16:9: palco de 1600x900 escalado para caber na tela, sem rolar ===== */
+html.fit,html.fit body{height:100%;overflow:hidden}
+html.fit .stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;padding:26px 34px 24px;display:flex;flex-direction:column;gap:18px}
+html.fit .hero{display:flex;justify-content:space-between;align-items:flex-end;text-align:left;margin:0;gap:30px}
+html.fit h1{font-size:48px;margin:4px 0 0}html.fit h1 span{display:inline}
+html.fit .hero p{font-size:19px;margin:0;max-width:430px;text-align:right;color:#d9d3c4}
+html.fit .grid{flex:1;min-height:0;display:grid;grid-template-columns:300px minmax(0,1fr) 430px;gap:18px;align-items:stretch}
+html.fit .panel{padding:16px 18px;overflow:hidden}
+html.fit label{margin:9px 0 4px;font-size:12px}
+html.fit .in input,html.fit .in select{padding:8px 6px;font-size:16px}html.fit .in select{font-size:13px}
+html.fit .hint{font-size:11px;margin-top:3px}
+html.fit .mid{display:flex;flex-direction:column;gap:14px;min-height:0}
+html.fit .score{flex-wrap:nowrap;justify-content:center;gap:34px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 20px}
+html.fit .kpis{margin-top:0}
+html.fit .score .side{font-size:26px;white-space:nowrap}html.fit .score .lbl small{letter-spacing:.2em;white-space:nowrap}
+html.fit .k{padding:10px 12px}html.fit .k b{font-size:28px}
+html.fit .chart{margin:0;flex:1;min-height:0;display:flex;flex-direction:column}
+html.fit .chart svg{flex:1;min-height:0;height:100%}
+html.fit .right{display:flex;flex-direction:column;gap:10px;min-height:0}
+html.fit .cal{flex:1;display:flex;flex-direction:column}
+html.fit .cal-b{flex:1;align-content:space-evenly}
+html.fit .aviso{margin:0;font-size:11px;line-height:1.4}
+/* fora da tela única (celular em pé): rolagem normal */
+html:not(.fit) .stage{max-width:1120px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-left)) 50px}
+html:not(.fit) .grid{display:grid;grid-template-columns:1fr;gap:18px}
+html:not(.fit) .mid,html:not(.fit) .right{display:flex;flex-direction:column;gap:16px}
+html:not(.fit) .chart{margin:0}
 </style></head><body>
-<div class="wrap">
+<div class="stage" id="stage">
   <header class="hero">
-    <div class="brand">E-commerce Million</div>
-    <h1>Seu crescimento <span>está atrasado.</span></h1>
+    <div><div class="brand">E-commerce Million</div>
+    <h1>Seu crescimento <span>está atrasado.</span></h1></div>
     <p>Quanto lucro a sua operação deixa na mesa enquanto cresce no ritmo de hoje?</p>
   </header>
-
   <div class="grid">
     <form class="panel" id="f" autocomplete="off" onsubmit="return false">
       <h2>Seus números</h2>
@@ -109,9 +136,7 @@ label small{font-weight:500;color:var(--soft)}
       <div class="in"><span>R$</span><select id="invSel"><option value="57800">57.800 · Consultoria Marketplaces</option><option value="98000">98.000 · Business Pro 360</option><option value="x">Outro valor</option></select></div>
       <div class="in" id="invBox" style="margin-top:8px" hidden><span>R$</span><input id="inv" class="num" inputmode="numeric" value="57.800"></div>
     </form>
-
-    <section>
-      <p class="q" style="margin-top:0">Quanto lucro fica na mesa enquanto você espera?</p>
+    <section class="mid">
       <div class="score num">
         <div class="lbl">LUCRO NA MESA<div class="flip" id="flip"></div><small>ESPERANDO NO RITMO DE HOJE</small></div>
         <div class="vbar"></div>
@@ -123,9 +148,11 @@ label small{font-weight:500;color:var(--soft)}
         <div class="k pay"><small>Investimento se paga</small><b id="kP">—</b><i id="kPi"></i></div>
       </div>
       <div class="chart">
-        <div class="leg"><span><i style="background:#c4b99f"></i>Ritmo de hoje</span><span><i style="background:#f3d58a"></i>Com o método</span><span><i style="background:#f3d58a;opacity:.5"></i>Meta</span><span><i style="background:rgba(212,166,74,.35);height:10px"></i>Faturamento que se perde esperando</span><span><i style="background:#fff;opacity:.7"></i>Investimento pago</span></div>
+        <div class="leg"><span><i style="background:#c4b99f"></i>Ritmo de hoje</span><span><i style="background:#f3d58a"></i>Com o método</span><span><i style="background:#f3d58a;opacity:.5"></i>Meta</span><span><i style="background:rgba(212,166,74,.35);height:10px"></i>Faturamento que se perde</span><span><i style="background:#fff;opacity:.7"></i>Investimento pago</span></div>
         <svg id="g" viewBox="0 0 760 280" role="img" aria-label="Gráfico do faturamento mês a mês no ritmo de hoje e com o método"></svg>
       </div>
+    </section>
+    <section class="right">
       <div class="cal">
         <div class="cal-h"><button type="button" class="nav" id="calPrev" aria-label="Mês anterior">‹</button><span id="calH">—</span><button type="button" class="nav" id="calNext" aria-label="Próximo mês">›</button></div>
         <div class="cal-w"><span>dom</span><span>seg</span><span>ter</span><span>qua</span><span>qui</span><span>sex</span><span>sáb</span></div>
@@ -198,7 +225,7 @@ function calc(){
   $('kB').textContent=mes(MM);$('kBi').textContent='crescendo '+brl(gap/MM)+'/mês';
 }
 function draw(H,cur,met,M,F,PB){
-  var W=760,Hh=280,L=58,R=12,T=12,B=30,w=W-L-R,h=Hh-T-B,mx=M*1.08,mn=Math.max(0,F*0.85);if(mx<=mn)mx=mn+1;
+  var sv=$('g'),W=Math.max(300,Math.round(sv.clientWidth||760)),Hh=Math.max(180,Math.round(sv.clientHeight||280));if(!document.documentElement.classList.contains('fit')){W=760;Hh=280}sv.setAttribute('viewBox','0 0 '+W+' '+Hh);var L=58,R=12,T=12,B=30,w=W-L-R,h=Hh-T-B,mx=M*1.08,mn=Math.max(0,F*0.85);if(mx<=mn)mx=mn+1;
   var X=function(t){return L+w*t/H},Y=function(v){return T+h*(1-(v-mn)/(mx-mn))},pc=[],pm=[];
   for(var t=0;t<=H;t++){pc.push(X(t).toFixed(1)+','+Y(cur(t)).toFixed(1));pm.push(X(t).toFixed(1)+','+Y(met(t)).toFixed(1))}
   var s='';for(var i=0;i<=4;i++){var v=mn+(mx-mn)*i/4,y=Y(v);s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="#2a251c"/><text x="'+(L-8)+'" y="'+(y+4)+'" fill="#6b665c" font-size="11" text-anchor="end" font-family="Montserrat" font-weight="600">'+kbrl(v).replace('R$ ','')+'</text>'}
@@ -211,6 +238,9 @@ function draw(H,cur,met,M,F,PB){
   $('g').innerHTML=s}
 $('calPrev').onclick=function(){mv(-1)};$('calNext').onclick=function(){mv(1)};
 var DAY=new Date().toDateString();setInterval(function(){if(new Date().toDateString()!==DAY){DAY=new Date().toDateString();VIEW=null;calc()}},60000);
+var lastArgs=null;function fit(){var on=innerWidth>=900&&innerWidth/innerHeight>=1.15;document.documentElement.classList.toggle('fit',on);var st=$('stage');
+  if(on){var k=Math.min(innerWidth/1600,innerHeight/900);st.style.transform='translate(-50%,-50%) scale('+k+')'}else st.style.transform=''}
+addEventListener('resize',function(){fit();calc()});fit();
 document.querySelectorAll('input,select').forEach(function(e){e.addEventListener('input',calc)});
 calc();
 })();
