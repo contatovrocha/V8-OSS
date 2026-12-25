@@ -3,7 +3,7 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 import { useAuth } from '@/auth/AuthContext'
 import { useRows } from '@/data/store'
 import type { AppSettings, Expert, Project } from '@/data/types'
-import { setTimezone } from '@/lib/format'
+import { setTimezone, textoSobre } from '@/lib/format'
 import { resolvePeriod, type Period, type PeriodPreset } from '@/lib/period'
 import { baseConfig, ALL_MODULES } from '@/data/seed'
 import { ADMIN_MODULES } from './nav'
@@ -52,12 +52,19 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const settings = useMemo(() => {
     const row = settingsRows.rows[0] ?? baseConfig().settings
     // Instalações criadas antes da troca de nome mantêm o nome antigo salvo.
-    return row.brand_name === 'Launch OS' ? { ...row, brand_name: 'V8 OS' } : row
+    // O mesmo vale para as cores: o azul e o laranja do padrão antigo viram o laranja da V8.
+    return {
+      ...row,
+      brand_name: row.brand_name === 'Launch OS' ? 'V8 OS' : row.brand_name,
+      primary_color: row.primary_color.toLowerCase() === '#3b82f6' ? '#ff6a00' : row.primary_color,
+      accent_color: row.accent_color.toLowerCase() === '#f97316' ? '#ff6a00' : row.accent_color,
+    }
   }, [settingsRows.rows])
 
   useEffect(() => {
     const root = document.documentElement.style
     root.setProperty('--brand-primary', settings.primary_color)
+    root.setProperty('--on-primary', textoSobre(settings.primary_color))
     root.setProperty('--brand-success', settings.success_color)
     root.setProperty('--brand-accent', settings.accent_color)
     root.setProperty('--brand-danger', settings.danger_color)

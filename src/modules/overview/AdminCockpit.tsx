@@ -76,7 +76,7 @@ export function AdminCockpit() {
           {perExpert.map(({ expert: e, projects, s: es }) => (
             <button key={e.id} type="button" onClick={() => app.setExpertId(e.id)}
               className="group rounded-2xl border border-line bg-surface-2/60 p-4 text-center hover:border-primary hover:-translate-y-0.5 transition">
-              <div className="mx-auto w-fit rounded-full p-1 bg-gradient-to-br from-primary/60 to-accent/60"><Avatar src={e.photo_url} name={e.full_name} size={96} /></div>
+              <div className="mx-auto w-fit rounded-full p-1 bg-line-strong"><Avatar src={e.photo_url} name={e.full_name} size={96} /></div>
               <div className="mt-3 font-bold leading-tight group-hover:text-primary">{e.full_name}</div>
               <div className="text-xs text-muted">{projects} projeto(s)</div>
               <div className="mt-2 text-sm font-semibold text-success">{es.grossRevenue ? money(es.grossRevenue) : '—'}</div>

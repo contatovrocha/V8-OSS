@@ -1,43 +1,44 @@
 @import "tailwindcss";
 
 :root {
-  --brand-primary: #3b82f6;
+  --brand-primary: #ff6a00;
+  --on-primary: #140800;
   --brand-success: #22c55e;
-  --brand-accent: #f97316;
+  --brand-accent: #ff6a00;
   --brand-danger: #ef4444;
   color-scheme: dark;
   /* Tela preta (padrão) */
-  --c-bg: #060a14;
-  --c-surface: #0c1322;
-  --c-surface-2: #111a2d;
-  --c-surface-3: #172238;
-  --c-line: #1d2943;
-  --c-line-strong: #2a3a5c;
-  --c-ink: #e8edf7;
-  --c-muted: #8b97b1;
-  --c-faint: #5d6a86;
-  --ladder-on: #c7d2fe;
-  --glow-1: 16%;
-  --glow-2: 10%;
+  --c-bg: #000000;
+  --c-surface: #0d0d0d;
+  --c-surface-2: #141414;
+  --c-surface-3: #202020;
+  --c-line: #262626;
+  --c-line-strong: #3a3a3a;
+  --c-ink: #f5f5f5;
+  --c-muted: #a3a3a3;
+  --c-faint: #808080;
+  --ladder-on: #d4d4d4;
+  --ladder-hot: #fb923c;
+  --ladder-ok: #22c55e;
   --card-shadow: 0 1px 0 rgba(255,255,255,.03) inset, 0 12px 32px -18px rgba(0,0,0,.6);
 }
 
 /* Tela branca */
 :root[data-theme="light"] {
   color-scheme: light;
-  --c-bg: #f3f5f9;
+  --c-bg: #ffffff;
   --c-surface: #ffffff;
-  --c-surface-2: #f6f8fb;
-  --c-surface-3: #e9edf4;
-  --c-line: #e1e6ef;
-  --c-line-strong: #c9d1de;
-  --c-ink: #0f172a;
-  --c-muted: #556178;
-  --c-faint: #8a94a8;
-  --ladder-on: #6b7a99;
-  --glow-1: 9%;
-  --glow-2: 5%;
-  --card-shadow: 0 1px 2px rgba(15,23,42,.04), 0 12px 32px -20px rgba(15,23,42,.18);
+  --c-surface-2: #f7f7f7;
+  --c-surface-3: #ededed;
+  --c-line: #e3e3e3;
+  --c-line-strong: #c9c9c9;
+  --c-ink: #111111;
+  --c-muted: #595959;
+  --c-faint: #737373;
+  --ladder-on: #737373;
+  --ladder-hot: #b84c00;
+  --ladder-ok: #15803d;
+  --card-shadow: 0 1px 2px rgba(0,0,0,.04), 0 12px 32px -20px rgba(0,0,0,.18);
 }
 
 @theme inline {
@@ -62,10 +63,6 @@ html, body, #root { min-height: 100%; }
 body {
   margin: 0;
   background: var(--color-bg);
-  background-image:
-    radial-gradient(1200px 600px at 70% -10%, color-mix(in srgb, var(--brand-primary) var(--glow-1), transparent), transparent 60%),
-    radial-gradient(900px 500px at -10% 110%, color-mix(in srgb, #7c3aed var(--glow-2), transparent), transparent 60%);
-  background-attachment: fixed;
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -101,3 +98,10 @@ input[type="date"]::-webkit-calendar-picker-indicator, input[type="datetime-loca
 
 /* Tela branca: o logo da V8 (com o "8" claro) ganha uma base escura para continuar legível. */
 :root[data-theme="light"] .brand-logo { background: #0b0b0d; padding: 4px 8px; border-radius: 9px; box-sizing: content-box; }
+
+/* Tela branca: as cores da marca escurecem quando viram texto, para continuar legíveis. */
+:root[data-theme="light"] .text-primary { color: color-mix(in srgb, var(--brand-primary) 72%, black); }
+:root[data-theme="light"] .text-accent { color: color-mix(in srgb, var(--brand-accent) 72%, black); }
+:root[data-theme="light"] .text-success { color: color-mix(in srgb, var(--brand-success) 62%, black); }
+:root[data-theme="light"] .text-danger { color: color-mix(in srgb, var(--brand-danger) 82%, black); }
+:root[data-theme="light"] .text-warning { color: color-mix(in srgb, var(--color-warning) 55%, black); }

@@ -109,3 +109,12 @@ export function parseMoney(s: string): number | null {
   const n = Number(normalized)
   return Number.isFinite(n) ? n : null
 }
+
+/** Cor do texto sobre um fundo #RRGGBB: escura em fundo claro, branca em fundo escuro. */
+export function textoSobre(hex: string): string {
+  const [r, g, b] = [1, 3, 5].map((i) => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+  })
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.18 ? '#140800' : '#ffffff'
+}

@@ -64,13 +64,12 @@ export default function PublicBrandForm({ token }: { token: string }) {
   }
 
   const shell = (children: React.ReactNode) => (
-    <div className="min-h-screen bg-[#0a0a0c] text-white" style={{ fontFamily: 'Manrope, Inter, system-ui, sans-serif' }}>
-      <div className="absolute inset-x-0 top-0 h-80 bg-[radial-gradient(700px_320px_at_70%_0%,rgba(255,106,0,.18),transparent_70%)] pointer-events-none" />
+    <div className="min-h-screen bg-[#0a0a0a] text-white" style={{ fontFamily: 'Manrope, Inter, system-ui, sans-serif' }}>
       <div ref={top} className="relative max-w-2xl mx-auto px-4 sm:px-6 py-5 sm:py-8">{children}</div>
     </div>
   )
 
-  if (doc === undefined) return <div className="min-h-screen grid place-items-center bg-[#0a0a0c]"><Spinner className="size-8" /></div>
+  if (doc === undefined) return <div className="min-h-screen grid place-items-center bg-[#0a0a0a]"><Spinner className="size-8" /></div>
   if (doc === null) return shell(
     <div className="text-center pt-24"><img src={v8Logo} alt="V8" className="h-10 mx-auto mb-4" /><h1 className="text-xl font-bold">Link indisponível</h1><p className="text-white/60 text-sm mt-1">Este formulário não existe mais ou o endereço está incompleto. Fale com a equipe da V8.</p></div>,
   )
@@ -176,7 +175,7 @@ export default function PublicBrandForm({ token }: { token: string }) {
         </div>
       </div>
       <div className="mt-7 flex gap-3 sticky bottom-3">
-        <button onClick={() => go(step - 1)} className="rounded-full border border-white/20 bg-[#0a0a0c]/90 backdrop-blur px-5 py-3.5 text-sm font-bold hover:border-white/50" aria-label="Voltar"><ArrowLeft className="size-4" /></button>
+        <button onClick={() => go(step - 1)} className="rounded-full border border-white/20 bg-[#0a0a0a]/90 backdrop-blur px-5 py-3.5 text-sm font-bold hover:border-white/50" aria-label="Voltar"><ArrowLeft className="size-4" /></button>
         <button onClick={() => go(step + 1)} className="flex-1 flex items-center justify-center gap-2 rounded-full bg-gradient-to-b from-[#ff8124] to-[#ff6a00] text-[#140800] font-extrabold uppercase tracking-wide text-sm px-6 py-3.5 shadow-[0_14px_30px_-12px_#ff6a00] hover:brightness-110 transition">
           {step === BRAND_SECTIONS.length - 1 ? 'Revisar e enviar' : 'Próxima parte'} <ArrowRight className="size-4" />
         </button>

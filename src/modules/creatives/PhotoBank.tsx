@@ -62,7 +62,7 @@ export function PeoplePicker({ selected, onChange, max = 4 }: { selected: string
               <div key={p.id} className="relative group">
                 <button type="button" onClick={() => toggle(p.id)} className={`block w-full rounded-xl overflow-hidden border-2 transition ${idx >= 0 ? 'border-primary' : 'border-transparent hover:border-line-strong'}`}>
                   <img src={p.photo_url} alt={p.name} className="aspect-[4/5] w-full object-cover" />
-                  {idx >= 0 && <span className="absolute top-1.5 left-1.5 size-6 rounded-full bg-primary text-white text-xs font-bold grid place-items-center">{idx === 0 ? <Check className="size-3.5" /> : idx + 1}</span>}
+                  {idx >= 0 && <span className="absolute top-1.5 left-1.5 size-6 rounded-full bg-primary text-[var(--on-primary)] text-xs font-bold grid place-items-center">{idx === 0 ? <Check className="size-3.5" /> : idx + 1}</span>}
                   <div className="p-1.5 text-left"><div className="text-xs font-semibold truncate">{p.name}</div>{idx === 0 && <div className="text-[10px] text-primary font-bold">Principal</div>}</div>
                 </button>
                 {isAdmin && <div className="absolute top-1 right-1 opacity-0 group-hover:opacity-100 transition"><IconButton icon={Trash2} label="Remover do banco" onClick={() => remove(p)} /></div>}

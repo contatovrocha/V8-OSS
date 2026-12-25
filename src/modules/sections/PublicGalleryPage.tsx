@@ -42,8 +42,8 @@ export default function PublicGalleryPage({ token, source = 'section' }: { token
   }
 
   return (
-    <div className="min-h-screen bg-[#07070a] text-white">
-      <header className="sticky top-0 z-20 border-b border-white/10 bg-[#07070a]/85 backdrop-blur">
+    <div className="min-h-screen bg-[#000000] text-white">
+      <header className="sticky top-0 z-20 border-b border-white/10 bg-[#000000]/85 backdrop-blur">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5"><img src={v8Logo} alt="V8" className="h-8 w-auto" /><span className="font-extrabold tracking-[0.3em] text-sm">OS</span></div>
           {g && items.length > 0 && (

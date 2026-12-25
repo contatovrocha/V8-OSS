@@ -5,7 +5,7 @@ import v8Logo from '@/assets/brand/v8-logo.png'
 /** Fundo e coluna de marca das telas de acesso (login, cadastro, nova senha); o conteúdo vai no cartão à direita. */
 export function AuthShell({ children }: { children: ReactNode }) {
   return (
-    <div className="min-h-screen relative grid lg:grid-cols-[1.25fr_1fr] bg-[#07070a] text-white">
+    <div className="min-h-screen relative grid lg:grid-cols-[1.25fr_1fr] bg-[#000000] text-white">
       <img src={loginBg} alt="" aria-hidden className="absolute inset-0 size-full object-cover object-[35%_center]" />
       <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,7,10,.15)_0%,rgba(7,7,10,.35)_50%,rgba(7,7,10,.92)_72%)] max-lg:bg-[rgba(7,7,10,.72)]" aria-hidden />
       <div className="absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(0deg,rgba(7,7,10,.95),transparent)]" aria-hidden />
@@ -22,7 +22,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
         </div>
       </div>
       <div className="relative flex items-center justify-center p-6">
-        <div className="w-full max-w-sm rounded-3xl border border-white/10 bg-[#0d0d12]/90 backdrop-blur-xl p-7 shadow-2xl">
+        <div className="w-full max-w-sm rounded-3xl border border-white/10 bg-[#0d0d0d]/90 backdrop-blur-xl p-7 shadow-2xl">
           <div className="flex items-center gap-2.5 lg:hidden mb-5">
             <img src={v8Logo} alt="V8" className="h-9 w-auto" />
             <span className="font-extrabold tracking-[0.3em]">OS</span>

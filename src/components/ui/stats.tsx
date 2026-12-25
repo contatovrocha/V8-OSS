@@ -90,5 +90,5 @@ export function Gauge({ value, expected, label, display, sub, caption }: { value
 }
 
 export function DemoBanner({ children }: { children: ReactNode }) {
-  return <div className="inline-flex items-center gap-2 rounded-full border border-warning/25 bg-warning/5 text-warning/90 px-3 py-1 text-xs font-medium">{children}</div>
+  return <div className="inline-flex items-center gap-2 rounded-full border border-warning/25 bg-warning/5 text-warning px-3 py-1 text-xs font-medium">{children}</div>
 }

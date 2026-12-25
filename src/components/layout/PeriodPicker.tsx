@@ -36,7 +36,7 @@ export function PeriodPicker({ period, onChange, align = 'right' }: { period: Pe
               <button
                 key={p}
                 onClick={() => { onChange(p); setOpen(false) }}
-                className={clsx('rounded-lg px-2.5 py-2 text-xs font-semibold text-left', period.preset === p ? 'bg-primary text-white' : 'bg-surface-3/60 hover:bg-surface-3 text-ink')}
+                className={clsx('rounded-lg px-2.5 py-2 text-xs font-semibold text-left', period.preset === p ? 'bg-ink text-bg' : 'bg-surface-3/60 hover:bg-surface-3 text-ink')}
               >
                 {PERIOD_LABEL[p]}
               </button>

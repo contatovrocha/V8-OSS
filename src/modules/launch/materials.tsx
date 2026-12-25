@@ -184,7 +184,7 @@ function BrandDocBlock({ doc, project, expert }: { doc: BrandDoc | null; project
   const msg = encodeURIComponent(`Olá, ${expert.full_name.split(' ')[0]}! Para começarmos o seu lançamento, preencha o Documento de Marca da V8: ${url}`)
 
   return (
-    <div className="rounded-xl border border-accent/30 bg-accent/5 p-3.5 space-y-3">
+    <div className="rounded-xl border border-line-strong bg-surface-2 p-3.5 space-y-3">
       <div className="flex items-start gap-3">
         <div className="size-9 rounded-lg bg-accent/15 grid place-items-center text-accent shrink-0"><FileText className="size-4.5" /></div>
         <div className="min-w-0 flex-1">

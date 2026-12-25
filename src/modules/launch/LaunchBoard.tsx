@@ -54,7 +54,6 @@ export function LaunchBoard({ project }: { project: Project }) {
 
   return (
     <Card className="p-5 md:p-6 overflow-hidden relative">
-      <div className="absolute -right-24 -top-24 size-72 rounded-full bg-accent/10 blur-3xl pointer-events-none" />
       <div className="relative flex flex-wrap items-start justify-between gap-3 mb-4">
         <div>
           <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-accent">Processo de lançamento V8</div>
@@ -140,7 +139,7 @@ function Kanban({ stages, m, project, canManage, onOpen, onMove }: { stages: Sta
             onDragOver={(e) => { if (canManage) { e.preventDefault(); setOver(col.value) } }}
             onDragLeave={() => setOver(null)}
             onDrop={drop(col.value)}
-            className={clsx('rounded-2xl border bg-surface/60 p-3 transition min-h-40', over === col.value ? 'border-accent bg-accent/5' : 'border-line')}
+            className={clsx('rounded-2xl border bg-surface/60 p-3 transition min-h-40', over === col.value ? 'border-accent bg-surface-2' : 'border-line')}
           >
             <div className="flex items-center justify-between px-1 mb-3">
               <span className="text-xs font-bold uppercase tracking-[0.16em] text-muted flex items-center gap-2">
@@ -188,7 +187,7 @@ function Timeline({ stages, m, project, currentNumber, onOpen }: { stages: Stage
 function Closing({ progress }: { progress: number }) {
   const angle = -120 + (progress / 100) * 240
   return (
-    <div className="mt-6 rounded-2xl border border-accent/25 bg-gradient-to-r from-accent/10 via-surface-2/60 to-surface-2/40 p-4 md:p-5 flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
+    <div className="mt-6 rounded-2xl border border-accent/25 bg-surface-2 p-4 md:p-5 flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
       <svg viewBox="0 0 120 80" className="w-36 shrink-0" aria-label={`Progresso do lançamento: ${progress}%`}>
         <defs><linearGradient id="v8g" x1="0" x2="1"><stop offset="0" stopColor="#ff6a00" stopOpacity=".35" /><stop offset="1" stopColor="#ff6a00" /></linearGradient></defs>
         <path d="M14 70 A46 46 0 1 1 106 70" fill="none" stroke="var(--color-surface-3)" strokeWidth="9" strokeLinecap="round" />

@@ -50,7 +50,7 @@ export function LadderPanel({ project }: { project: Project }) {
               })}
             </div>
           </div>
-          <button onClick={() => current && setOpen(current.number)} className="w-full text-left rounded-2xl border border-accent/30 bg-accent/5 p-4 hover:bg-accent/10 transition">
+          <button onClick={() => current && setOpen(current.number)} className="w-full text-left rounded-2xl border border-line-strong bg-surface-2 p-4 hover:bg-surface-3 transition">
             <div className="flex items-center gap-2 text-xs font-semibold text-accent"><Flag className="size-3.5" />Fase atual</div>
             {current ? (
               <>

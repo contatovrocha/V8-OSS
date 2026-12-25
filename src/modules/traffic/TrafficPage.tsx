@@ -103,7 +103,7 @@ export function TrafficView({ fixedProjectId }: { fixedProjectId?: string }) {
       </Card>
 
       {/* Resumo financeiro do tráfego */}
-      <div className="card p-5 flex flex-wrap items-center justify-between gap-4 bg-gradient-to-r from-primary/10 to-transparent">
+      <div className="card p-5 flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="text-xs font-semibold text-muted">Investimento total no período</div>
           <div className="text-3xl md:text-4xl font-extrabold tabular-nums tracking-tight" key={t.spend}><span className="animate-fade-up inline-block">{money(t.spend)}</span></div>

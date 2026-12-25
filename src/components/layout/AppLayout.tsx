@@ -56,7 +56,7 @@ function NavList({ items, collapsed, onNavigate }: { items: NavItem[]; collapsed
             clsx(
               'flex items-center gap-3 rounded-xl px-3 h-10 text-sm font-semibold transition',
               collapsed && 'justify-center px-0',
-              isActive ? 'bg-primary text-white shadow-[0_8px_24px_-12px_var(--brand-primary)]' : 'text-muted hover:text-ink hover:bg-surface-3',
+              isActive ? 'bg-surface-3 text-ink [&>svg]:text-primary' : 'text-muted hover:text-ink hover:bg-surface-3',
             )
           }
         >
@@ -76,7 +76,7 @@ function TopNav({ items }: { items: NavItem[] }) {
           key={it.key}
           to={it.path}
           end={it.path === '/'}
-          className={({ isActive }) => clsx('flex items-center gap-1.5 rounded-full px-3 h-8 text-[13px] font-semibold whitespace-nowrap transition', isActive ? 'bg-primary text-white' : 'text-muted hover:text-ink')}
+          className={({ isActive }) => clsx('flex items-center gap-1.5 rounded-full px-3 h-8 text-[13px] font-semibold whitespace-nowrap transition', isActive ? 'bg-surface-3 text-ink [&>svg]:text-primary' : 'text-muted hover:text-ink')}
         >
           <it.icon className="size-3.5" />
           {it.label}
@@ -95,14 +95,29 @@ function useTheme() {
     const root = document.documentElement
     root.dataset.theme = theme
     storage.set('theme', theme)
+    document.querySelector('meta[name=theme-color]')?.setAttribute('content', theme === 'dark' ? '#000000' : '#ffffff')
     // Login e páginas públicas mantêm a identidade escura da V8.
     return () => { delete root.dataset.theme }
   }, [theme])
-  return [theme, () => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))] as const
+  return [theme, setTheme] as const
+}
+
+/** Troca de tela preta para branca, com o nome das duas opções à vista. */
+function ThemeSwitch({ theme, onChange }: { theme: Theme; onChange: (t: Theme) => void }) {
+  return (
+    <div role="group" aria-label="Cor da tela" className="grid grid-cols-2 gap-1 rounded-xl border border-line p-1">
+      {([['dark', 'Preto', Moon], ['light', 'Branco', Sun]] as const).map(([value, label, Icon]) => (
+        <button key={value} type="button" aria-pressed={theme === value} onClick={() => onChange(value)} className={clsx('flex items-center justify-center gap-2 rounded-lg h-9 text-xs font-semibold transition', theme === value ? 'bg-ink text-bg' : 'text-muted hover:text-ink')}>
+          <Icon className="size-4" />{label}
+        </button>
+      ))}
+    </div>
+  )
 }
 
 export function AppLayout({ children }: { children: ReactNode }) {
-  const [theme, toggleTheme] = useTheme()
+  const [theme, setTheme] = useTheme()
+  const toggleTheme = () => setTheme(theme === 'dark' ? 'light' : 'dark')
   const items = useNavItems()
   const { user, signOut, isAdmin } = useAuth()
   const app = useApp()
@@ -134,6 +149,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
           <NavList items={items} collapsed={prefs.collapsed} />
         </div>
         <div className="p-3 border-t border-line flex flex-col gap-1">
+          {!prefs.collapsed && <div className="mb-1"><ThemeSwitch theme={theme} onChange={setTheme} /></div>}
           <button onClick={() => setPrefs((p) => ({ ...p, mode: 'top' }))} className="hidden xl:flex items-center gap-3 rounded-xl px-3 h-9 text-xs font-semibold text-muted hover:text-ink hover:bg-surface-3" title="Navegação no topo">
             <PanelTop className="size-4" />{!prefs.collapsed && 'Menu no topo'}
           </button>
@@ -166,7 +182,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
             {top && <div className="flex-1 hidden xl:flex justify-center min-w-0"><TopNav items={items} /></div>}
             <div className="hidden md:block"><PeriodPicker period={app.period} onChange={app.setPeriod} /></div>
             {backend.mode === 'local' && (
-              <span className="hidden 2xl:inline-flex items-center gap-1.5 text-[11px] text-warning/90 border border-warning/25 rounded-full px-2.5 py-1" title="Sem Supabase configurado: dados salvos neste navegador.">
+              <span className="hidden 2xl:inline-flex items-center gap-1.5 text-[11px] text-warning border border-warning/25 rounded-full px-2.5 py-1" title="Sem Supabase configurado: dados salvos neste navegador.">
                 <Database className="size-3" />Modo local
               </span>
             )}
@@ -204,7 +220,8 @@ export function AppLayout({ children }: { children: ReactNode }) {
           <div className="absolute inset-0 bg-black/60" onClick={() => setMobileOpen(false)} />
           <aside className="absolute left-0 top-0 bottom-0 w-72 bg-surface border-r border-line p-4 flex flex-col animate-fade-up">
             <div className="flex items-center justify-between mb-4"><Brand /><button onClick={() => setMobileOpen(false)} aria-label="Fechar menu"><X className="size-5 text-muted" /></button></div>
-            <div className="overflow-y-auto"><NavList items={items} /></div>
+            <div className="overflow-y-auto flex-1"><NavList items={items} /></div>
+            <div className="pt-3 mt-3 border-t border-line"><ThemeSwitch theme={theme} onChange={setTheme} /></div>
           </aside>
         </div>
       )}

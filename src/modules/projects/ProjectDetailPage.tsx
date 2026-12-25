@@ -75,7 +75,7 @@ export default function ProjectDetailPage() {
       <Card className="overflow-hidden">
         <div className="relative h-40 md:h-52 bg-surface-3">
           {project.cover_url && <img src={project.cover_url} alt="" className="size-full object-cover" />}
-          <div className="absolute inset-0 bg-gradient-to-t from-surface via-surface/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-surface via-surface/80 to-transparent" />
           <div className="absolute bottom-4 left-5 right-5 flex flex-wrap items-end justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <Avatar src={expert?.photo_url} name={expert?.full_name ?? ''} size={52} className="ring-2 ring-primary/40" />

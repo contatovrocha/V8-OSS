@@ -12,7 +12,7 @@ import { money0, sizeOf } from '@/lib/campaign'
 
 const OR = '#ff6a00'
 const OR2 = '#ff9a4d'
-const BG = '#0a0a0c'
+const BG = '#0a0a0a'
 const FONT = "Manrope, Inter, system-ui, sans-serif"
 
 export interface ArtProps {
@@ -64,7 +64,7 @@ function Cta({ text }: { text: string }) {
 const Logo = ({ h = 70 }: { h?: number }) => <img src={v8Logo} alt="" style={{ height: h, width: 'auto', alignSelf: 'flex-start', flexShrink: 0 }} crossOrigin="anonymous" />
 
 function Photo({ p, style }: { p?: CreativePerson; style?: CSSProperties }) {
-  if (!p) return <div style={{ background: 'radial-gradient(circle at 50% 30%, #3a1a06, #0a0a0c 70%)', ...style }} />
+  if (!p) return <div style={{ background: '#141414', ...style }} />
   return <img src={p.photo_url} alt="" crossOrigin="anonymous" style={{ objectFit: 'cover', objectPosition: '50% 20%', ...style }} />
 }
 
@@ -72,7 +72,6 @@ function Frame({ format, children }: { format: CreativeFormat; children: ReactNo
   const { w, h } = sizeOf(format)
   return (
     <div style={{ width: w, height: h, position: 'relative', overflow: 'hidden', background: BG, fontFamily: FONT, color: '#fff' }}>
-      <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(900px 700px at 80% 0%, rgba(255,106,0,.22), transparent 60%)' }} />
       {children}
     </div>
   )

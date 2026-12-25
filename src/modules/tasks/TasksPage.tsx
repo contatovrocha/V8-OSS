@@ -240,7 +240,7 @@ function TaskDrawer({ task, canEdit, defaultProject, onClose }: { task: Task | n
               </div>
               <div className="flex gap-2">
                 <Input placeholder="Escreva um comentário..." value={comment} onChange={(e) => setComment(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && comment.trim() && (e.currentTarget.nextElementSibling as HTMLButtonElement)?.click()} />
-                <IconButton icon={Send} label="Enviar comentário" disabled={!comment.trim()} className="!size-10 bg-primary !text-white hover:!bg-primary" onClick={() => run(async () => {
+                <IconButton icon={Send} label="Enviar comentário" disabled={!comment.trim()} className="!size-10 bg-primary !text-[var(--on-primary)] hover:!bg-primary" onClick={() => run(async () => {
                   await backend.insert('task_comments', { task_id: task.id, user_id: user!.id, user_name: user!.full_name, body: comment.trim() })
                   setComment('')
                   await invalidate('task_comments')

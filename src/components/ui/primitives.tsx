@@ -14,7 +14,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLBut
           'inline-flex items-center justify-center gap-2 rounded-full font-semibold transition select-none whitespace-nowrap',
           'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50 disabled:cursor-not-allowed',
           size === 'sm' ? 'h-8 px-3 text-xs' : 'h-10 px-4 text-sm',
-          variant === 'primary' && 'bg-primary text-white hover:brightness-110 shadow-[0_6px_20px_-8px_var(--brand-primary)]',
+          variant === 'primary' && 'bg-primary text-[var(--on-primary)] hover:brightness-110',
           variant === 'secondary' && 'bg-surface-3 text-ink border border-line-strong hover:bg-line',
           variant === 'ghost' && 'text-muted hover:text-ink hover:bg-surface-3',
           variant === 'danger' && 'bg-danger/15 text-danger border border-danger/30 hover:bg-danger/25',
@@ -66,7 +66,7 @@ export function Badge({ tone = 'neutral', children, className, dot }: { tone?: T
       className={clsx(
         'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap',
         tone === 'neutral' && 'border-line-strong text-muted bg-surface-3/60',
-        tone === 'primary' && 'border-primary/30 text-primary bg-primary/10',
+        tone === 'primary' && 'border-line-strong text-ink bg-surface-3',
         tone === 'success' && 'border-success/30 text-success bg-success/10',
         tone === 'accent' && 'border-accent/30 text-accent bg-accent/10',
         tone === 'danger' && 'border-danger/30 text-danger bg-danger/10',
@@ -161,7 +161,7 @@ export function Segmented<T extends string>({ value, onChange, options, size = '
           className={clsx(
             'inline-flex items-center gap-1.5 rounded-full font-semibold transition',
             size === 'sm' ? 'px-2.5 h-7 text-xs' : 'px-3.5 h-8 text-sm',
-            value === o.value ? 'bg-primary text-white shadow' : 'text-muted hover:text-ink',
+            value === o.value ? 'bg-ink text-bg' : 'text-muted hover:text-ink',
           )}
         >
           {o.icon && <o.icon className="size-3.5" />}
@@ -206,7 +206,7 @@ export function Avatar({ src, name, size = 40, className }: { src?: string | nul
   return src ? (
     <img src={src} alt={name} className={clsx('rounded-full object-cover bg-surface-3', className)} style={{ width: size, height: size }} />
   ) : (
-    <div className={clsx('rounded-full bg-primary/20 text-primary grid place-items-center font-bold', className)} style={{ width: size, height: size, fontSize: size * 0.36 }}>
+    <div className={clsx('rounded-full bg-surface-3 text-ink grid place-items-center font-bold', className)} style={{ width: size, height: size, fontSize: size * 0.36 }}>
       {initials || '?'}
     </div>
   )

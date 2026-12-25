@@ -137,7 +137,7 @@ export function CampaignWizard({ project, onClose, onDone }: { project: Project;
               <div className="grid md:grid-cols-3 gap-2">
                 {options.map((o, i) => (
                   <button key={i} type="button" onClick={() => setD((s) => ({ ...s, headline: o.headline, subheadline: o.subheadline }))}
-                    className={`text-left rounded-xl border p-3 transition ${d.headline === o.headline ? 'border-primary bg-primary/10' : 'border-line hover:border-line-strong'}`}>
+                    className={`text-left rounded-xl border p-3 transition ${d.headline === o.headline ? 'border-primary bg-surface-3' : 'border-line hover:border-line-strong'}`}>
                     <div className="text-xs text-muted mb-1">Opção {i + 1}</div>
                     <div className="font-bold text-sm">{o.headline}</div>
                     <div className="text-xs text-muted mt-1">{o.subheadline}</div>

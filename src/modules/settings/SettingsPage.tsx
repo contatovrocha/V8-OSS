@@ -90,7 +90,7 @@ function General() {
           await backend.update('app_settings', settings.id, d)
           await invalidate('app_settings')
         }, 'Configurações salvas.')}>Salvar</Button>
-        <Button variant="ghost" onClick={() => setD({ ...d, primary_color: '#3b82f6', success_color: '#22c55e', accent_color: '#f97316', danger_color: '#ef4444' })}>Restaurar cores padrão</Button>
+        <Button variant="ghost" onClick={() => setD({ ...d, primary_color: '#ff6a00', success_color: '#22c55e', accent_color: '#ff6a00', danger_color: '#ef4444' })}>Restaurar cores padrão</Button>
       </div>
     </Card>
   )

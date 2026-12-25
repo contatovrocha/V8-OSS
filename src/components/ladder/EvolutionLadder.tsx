@@ -114,7 +114,7 @@ function DiagonalLadder({ phases, currentPhase, onSelect }: Props) {
           >
             <rect x={left ? nameX - 330 : x - 120} y={y - 34} width={450} height={68} fill="transparent" />
             <line x1={x} y1={y} x2={left ? x + tick : x - tick} y2={y} stroke={status === 'bloqueada' ? 'var(--color-line-strong)' : 'var(--ladder-on)'} strokeWidth="3" opacity={status === 'bloqueada' ? 0.6 : 0.9} />
-            <text x={codeX} y={y + 13} textAnchor={left ? 'start' : 'end'} fontSize="38" fontWeight="800" fill={status === 'bloqueada' ? 'var(--color-faint)' : isCurrent ? '#fb923c' : 'var(--color-ink)'} style={{ transition: 'fill .4s' }}>
+            <text x={codeX} y={y + 13} textAnchor={left ? 'start' : 'end'} fontSize="38" fontWeight="800" fill={status === 'bloqueada' ? 'var(--color-faint)' : isCurrent ? 'var(--ladder-hot)' : 'var(--color-ink)'} style={{ transition: 'fill .4s' }}>
               {def.code}
             </text>
 
@@ -135,11 +135,11 @@ function DiagonalLadder({ phases, currentPhase, onSelect }: Props) {
             )}
 
             <text x={nameX} y={y - 2} textAnchor={left ? 'end' : 'start'} fontSize="23" fontWeight="800" letterSpacing="1"
-              fill={status === 'bloqueada' ? 'var(--color-faint)' : status === 'concluida' ? '#fdba74' : isCurrent ? '#fb923c' : '#f97316'}
+              fill={status === 'bloqueada' ? 'var(--color-faint)' : status === 'concluida' ? 'var(--ladder-hot)' : isCurrent ? 'var(--ladder-hot)' : 'var(--ladder-hot)'}
               className="uppercase transition-all group-hover:brightness-125">
               {def.name.toUpperCase()}
             </text>
-            <text x={nameX} y={y + 22} textAnchor={left ? 'end' : 'start'} fontSize="15" fontWeight="600" fill={status === 'concluida' ? 'var(--brand-success)' : status === 'andamento' ? 'var(--color-ink)' : '#5d6a86'}>
+            <text x={nameX} y={y + 22} textAnchor={left ? 'end' : 'start'} fontSize="15" fontWeight="600" fill={status === 'concluida' ? 'var(--ladder-ok)' : status === 'andamento' ? 'var(--color-ink)' : 'var(--color-faint)'}>
               {sub}
             </text>
           </g>

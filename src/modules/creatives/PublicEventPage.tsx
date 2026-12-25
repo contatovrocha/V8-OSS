@@ -20,10 +20,10 @@ export default function PublicEventPage({ slug }: { slug: string }) {
   useEffect(() => { backend.publicEventPage(slug).then(setD).catch(() => setD(null)) }, [slug])
   useEffect(() => { if (d) document.title = `${d.update.headline} · ${d.expert}` }, [d])
 
-  if (d === undefined) return <div className="min-h-screen grid place-items-center bg-[#0a0a0c]"><Spinner className="size-8" /></div>
+  if (d === undefined) return <div className="min-h-screen grid place-items-center bg-[#0a0a0a]"><Spinner className="size-8" /></div>
   if (d === null)
     return (
-      <div className="min-h-screen grid place-items-center bg-[#0a0a0c] text-white text-center p-6">
+      <div className="min-h-screen grid place-items-center bg-[#0a0a0a] text-white text-center p-6">
         <div><img src={v8Logo} alt="V8" className="h-10 mx-auto mb-4" /><h1 className="text-xl font-bold">Página indisponível</h1><p className="text-white/60 text-sm mt-1">Este evento ainda não foi publicado ou o endereço mudou.</p></div>
       </div>
     )
@@ -53,15 +53,14 @@ export default function PublicEventPage({ slug }: { slug: string }) {
   ) : null
 
   return (
-    <div className="min-h-screen bg-[#0a0a0c] text-white" style={{ fontFamily: 'Manrope, Inter, system-ui, sans-serif' }}>
+    <div className="min-h-screen bg-[#0a0a0a] text-white" style={{ fontFamily: 'Manrope, Inter, system-ui, sans-serif' }}>
       {/* primeira dobra */}
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(900px_500px_at_80%_0%,rgba(255,106,0,.2),transparent_60%)]" />
         {/* foto: no celular fica no topo, atrás da headline, com degradê */}
         {d.photo && (
           <div className="absolute inset-x-0 top-0 h-[min(46vh,330px)] sm:hidden [mask-image:linear-gradient(180deg,#000_45%,transparent_100%)]">
             <img src={d.photo} alt={d.expert} className="size-full object-cover object-[50%_25%]" />
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0a0a0c]/80" />
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0a0a0a]/80" />
           </div>
         )}
         <img src={v8Logo} alt="V8" className="absolute top-4 left-4 sm:left-8 h-7 sm:h-9 z-10 drop-shadow" />
@@ -85,7 +84,7 @@ export default function PublicEventPage({ slug }: { slug: string }) {
       </section>
 
       {/* segunda dobra */}
-      <section className="border-t border-white/10 bg-[#0e0e11]">
+      <section className="border-t border-white/10 bg-[#0e0e0e]">
         <div className="max-w-3xl mx-auto px-4 sm:px-8 py-12 space-y-6">
           {u.promise && (
             <div>

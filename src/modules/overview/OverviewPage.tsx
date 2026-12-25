@@ -242,7 +242,6 @@ function ExpertHeader({ project, progress }: { project: Project; progress: numbe
   const st = PROJECT_STATUS[project.status]
   return (
     <Card className="p-5 relative overflow-hidden">
-      <div className="absolute -right-16 -top-16 size-56 rounded-full bg-primary/10 blur-3xl pointer-events-none" />
       <div className="flex flex-col sm:flex-row gap-5 relative">
         <div className="shrink-0 flex sm:flex-col items-center gap-3">
           <div className="relative">

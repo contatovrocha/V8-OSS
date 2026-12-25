@@ -36,7 +36,7 @@ export default function ClientesPage() {
       {clientes.error && <ErrorState message={clientes.error} onRetry={clientes.reload} />}
       <div className="flex gap-2 overflow-x-auto pb-3 mb-2" role="group" aria-label="Filtrar por etapa">
         {[{ value: 'todos' as const, label: 'Todos', n: clientes.rows.length - conta('descartado') }, ...ETAPAS.map((e) => ({ value: e.value, label: e.label, n: conta(e.value) }))].map((e) => (
-          <button key={e.value} type="button" aria-pressed={etapa === e.value} onClick={() => setEtapa(e.value)} className={clsx('shrink-0 rounded-full border px-3.5 h-10 text-sm font-semibold', etapa === e.value ? 'border-primary bg-primary/15 text-ink' : 'border-line text-muted hover:text-ink')}>
+          <button key={e.value} type="button" aria-pressed={etapa === e.value} onClick={() => setEtapa(e.value)} className={clsx('shrink-0 rounded-full border px-3.5 h-10 text-sm font-semibold', etapa === e.value ? 'border-ink bg-surface-3 text-ink' : 'border-line text-muted hover:text-ink')}>
             {e.label} <span className="text-faint tabular-nums">{e.n}</span>
           </button>
         ))}
