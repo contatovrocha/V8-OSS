@@ -121,7 +121,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
   const top = prefs.mode === 'top'
   const sideW = prefs.collapsed ? 'lg:pl-[84px]' : 'lg:pl-[248px]'
   const owner = app.selectedExpert?.full_name ?? (isAdmin ? app.settings.operation_name : app.experts[0]?.full_name ?? '')
-  const mobileMain = items.filter((i) => ['visao_geral', 'projetos', 'trafego', 'financeiro'].includes(i.key))
+  const mobileMain = items.filter((i) => (isAdmin ? ['hoje', 'clientes', 'projetos', 'cobranca'] : ['visao_geral', 'projetos', 'trafego', 'financeiro']).includes(i.key))
 
   return (
     <div className="min-h-screen">

@@ -279,6 +279,12 @@ export class SupabaseBackend implements Backend {
     return this.client.storage.from('media').getPublicUrl(path).data.publicUrl
   }
 
+  async comprovanteUrl(path: string) {
+    const { data, error } = await this.client.storage.from('v8-comprovantes').createSignedUrl(path, 60)
+    if (error || !data) throw new BackendError('Não foi possível abrir o comprovante.', 'storage')
+    return data.signedUrl
+  }
+
   subscribe(cb: (e: ChangeEvent) => void) {
     const ch = this.client
       .channel('launchos-changes')

@@ -6,6 +6,7 @@ import type { AppSettings, Expert, Project } from '@/data/types'
 import { setTimezone } from '@/lib/format'
 import { resolvePeriod, type Period, type PeriodPreset } from '@/lib/period'
 import { baseConfig, ALL_MODULES } from '@/data/seed'
+import { ADMIN_MODULES } from './nav'
 
 interface AppState {
   settings: AppSettings
@@ -95,7 +96,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const canSee = (module: string) => {
     if (settings.disabled_modules.includes(module)) return false
-    if (module === 'comercial') return isAdmin
+    if (ADMIN_MODULES.includes(module)) return isAdmin
     if (isAdmin || !user || module === 'equipe') return true
     const allowed = new Set<string>()
     experts.forEach((e) => (e.permissions?.visible_modules ?? ALL_MODULES).forEach((m) => allowed.add(m)))

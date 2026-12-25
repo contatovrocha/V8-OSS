@@ -13,6 +13,9 @@ export type RpcName =
   | 'invite_member'
   | 'invite_link'
   | 'publish_campaign_page'
+  | 'v8_conferir_agora'
+  | 'v8_painel_cobranca'
+  | 'v8_fatura_atualizar'
 
 export interface NewUserInput {
   email: string
@@ -129,6 +132,8 @@ export interface Backend {
   rpc<R = unknown>(name: RpcName, args: Record<string, unknown>): Promise<R>
 
   upload(file: Blob, folder: string, filename?: string): Promise<string>
+  /** Link temporário (1 minuto) de um comprovante de pagamento. Só administradores. */
+  comprovanteUrl(path: string): Promise<string>
   subscribe(cb: (e: ChangeEvent) => void): () => void
 }
 

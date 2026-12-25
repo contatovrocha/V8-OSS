@@ -14,7 +14,7 @@ const SESSION_KEY = 'launchos:session:v1'
 const TABLES: TableName[] = [
   'profiles', 'experts', 'user_experts', 'projects', 'project_phases', 'phase_history', 'movements', 'page_types', 'pages',
   'ad_accounts', 'campaigns', 'ad_sets', 'ads', 'ad_metrics_daily', 'products', 'sales', 'expense_categories', 'expenses',
-  'tasks', 'task_comments', 'task_templates', 'files', 'activity_log', 'section_configs', 'section_records', 'app_settings', 'project_links', 'section_shares', 'creative_people', 'project_updates', 'creatives', 'launch_stages', 'brand_docs',
+  'tasks', 'task_comments', 'task_templates', 'files', 'activity_log', 'section_configs', 'section_records', 'app_settings', 'project_links', 'section_shares', 'creative_people', 'project_updates', 'creatives', 'launch_stages', 'brand_docs', 'v8_clientes', 'v8_agentes', 'v8_avisos', 'v8_agente_execucoes',
 ]
 
 /** Dependências (filhos) usadas para exclusão em cascata, como ON DELETE CASCADE no Postgres. */
@@ -391,6 +391,10 @@ export class LocalBackend implements Backend {
   }
 
   // ---------------------------------------------------------------- rpc (mesma semântica das funções SQL)
+  async comprovanteUrl(): Promise<string> {
+    throw new BackendError('Disponível só com o Supabase conectado.', 'integration_pending')
+  }
+
   async rpc<R = unknown>(name: RpcName, args: Record<string, unknown>): Promise<R> {
     const user = await this.me()
     const ctx = buildCtx(this.db, user)
@@ -431,6 +435,15 @@ export class LocalBackend implements Backend {
         this.persist(['project_phases', 'phase_history', 'projects', 'activity_log'])
         return { current_phase: res.currentPhase } as R
       }
+      case 'v8_conferir_agora':
+        return undefined as R
+      case 'v8_painel_cobranca':
+        return {
+          faturas: [{ id: 'exemplo', cliente: 'Cliente exemplo', periodo: 'Mês de exemplo', valor: 4000, nota: '1', status: 'aberta', vencimento: null, criado_em: nowIso(), pago_em: null, token: 'exemplo', comprovante: null }],
+          contratos: [{ id: 'exemplo', titulo: 'Contrato de exemplo', status: 'pendente', criado_em: nowIso(), concluido_em: null, signatarios: [{ nome: 'Pessoa exemplo', status: 'pendente' }] }],
+        } as R
+      case 'v8_fatura_atualizar':
+        throw new BackendError('Disponível só com o Supabase conectado.', 'integration_pending')
       case 'delete_project': {
         if (!ctx.isAdmin) throw new BackendError('Somente administradores podem excluir projetos.', 'forbidden')
         const id = args.project_id as string

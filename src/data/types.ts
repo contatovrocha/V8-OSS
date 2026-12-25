@@ -603,6 +603,80 @@ export interface BrandDoc {
   updated_at: string
 }
 
+// ------------------------------------------------------------------ sistema único da V8 (somente administradores)
+
+export type EtapaCliente = 'novo' | 'abordado' | 'conversa' | 'reuniao' | 'proposta' | 'fechado' | 'descartado'
+
+/** Cliente ou contato em prospecção da própria V8 (não confundir com os leads dos experts). */
+export interface Cliente {
+  id: string
+  /** Identificador que evita repetir o mesmo contato (CRM, site ou Instagram). */
+  chave: string
+  nome: string
+  especialidade: string
+  cidade: string
+  registro: string
+  telefone: string
+  email: string
+  site: string
+  instagram: string
+  motivo: string
+  mensagem: string
+  fontes: string[]
+  etapa: EtapaCliente
+  origem: string
+  valor_mensal: number
+  dia_vencimento: number | null
+  proximo_passo: string
+  proximo_em: string | null
+  notas: string
+  created_at: string
+  updated_at: string
+}
+
+export interface Agente {
+  id: string
+  slug: string
+  nome: string
+  descricao: string
+  horario: string
+  roda_em: 'banco' | 'claude' | 'externo'
+  ativo: boolean
+  ordem: number
+  ultima_execucao: string | null
+  ultimo_ok: boolean | null
+  ultimo_resumo: string
+  created_at: string
+  updated_at: string
+}
+
+export type TipoAviso = 'decisao' | 'cobranca' | 'lembrete' | 'sugestao' | 'conteudo'
+
+/** Recado de um agente na tela Hoje. "encerrado" = o próprio agente viu que o assunto se resolveu. */
+export interface Aviso {
+  id: string
+  agente: string
+  chave: string
+  tipo: TipoAviso
+  prioridade: number
+  titulo: string
+  texto: string
+  mensagem: string
+  link: string
+  project_id: string | null
+  status: 'aberto' | 'feito' | 'dispensado' | 'encerrado'
+  created_at: string
+  updated_at: string
+}
+
+export interface AgenteExecucao {
+  id: string
+  agente: string
+  ok: boolean
+  resumo: string
+  created_at: string
+}
+
 export interface TableMap {
   profiles: Profile
   experts: Expert
@@ -637,6 +711,10 @@ export interface TableMap {
   creatives: Creative
   launch_stages: LaunchStage
   brand_docs: BrandDoc
+  v8_clientes: Cliente
+  v8_agentes: Agente
+  v8_avisos: Aviso
+  v8_agente_execucoes: AgenteExecucao
 }
 
 export type TableName = keyof TableMap

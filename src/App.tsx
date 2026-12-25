@@ -10,6 +10,10 @@ import { ConfirmProvider, ToastProvider } from './components/ui/overlay'
 import { EmptyState, Spinner } from './components/ui/primitives'
 import { ShieldOff } from 'lucide-react'
 
+const Hoje = lazy(() => import('./modules/hoje/HojePage'))
+const Clientes = lazy(() => import('./modules/clientes/ClientesPage'))
+const Cobranca = lazy(() => import('./modules/cobranca/CobrancaPage'))
+const Agentes = lazy(() => import('./modules/agentes/AgentesPage'))
 const Overview = lazy(() => import('./modules/overview/OverviewPage'))
 const Positioning = lazy(() => import('./modules/positioning/PositioningPage'))
 const Projects = lazy(() => import('./modules/projects/ProjectsPage'))
@@ -61,6 +65,10 @@ function Shell() {
         <Suspense fallback={<Loading />}>
           <Routes>
             <Route path="/" element={<Guard module="visao_geral"><Overview /></Guard>} />
+            <Route path="/hoje" element={<Guard module="hoje"><Hoje /></Guard>} />
+            <Route path="/clientes" element={<Guard module="clientes"><Clientes /></Guard>} />
+            <Route path="/cobranca" element={<Guard module="cobranca"><Cobranca /></Guard>} />
+            <Route path="/agentes" element={<Guard module="agentes"><Agentes /></Guard>} />
             <Route path="/comercial" element={<Guard module="comercial"><Comercial /></Guard>} />
             <Route path="/posicionamento" element={<Guard module="posicionamento"><Positioning /></Guard>} />
             <Route path="/projetos" element={<Guard module="projetos"><Projects /></Guard>} />
