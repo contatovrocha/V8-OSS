@@ -1,17 +1,19 @@
 import clsx from 'clsx'
-import { Archive, ArchiveRestore, Copy, FolderKanban, LayoutGrid, List, MoreVertical, Pencil, Plus, Search, Trash2 } from 'lucide-react'
+import { Archive, ArchiveRestore, CalendarPlus, Check, Copy, FolderKanban, ListPlus, MoreVertical, Pencil, Plus, Search, Trash2 } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useApp } from '@/app/AppContext'
 import { PROJECT_STATUS } from '@/app/labels'
 import { useAuth } from '@/auth/AuthContext'
 import { PageHeader } from '@/components/layout/AppLayout'
-import { DataTable } from '@/components/ui/DataTable'
-import { Avatar, Badge, Button, Card, Checkbox, EmptyState, Input, Progress, Segmented, Select, Skeleton } from '@/components/ui/primitives'
-import { useRows } from '@/data/store'
-import type { Project, ProjectStatus } from '@/data/types'
-import { date, money, pct, relative } from '@/lib/format'
-import { phaseLabel, phaseProgress } from '@/lib/phases'
+import { Modal, useAction } from '@/components/ui/overlay'
+import { Badge, Button, Card, Checkbox, EmptyState, ErrorState, Field, Input, Select, Skeleton } from '@/components/ui/primitives'
+import { backend } from '@/data/client'
+import { invalidate, useRows } from '@/data/store'
+import type { Expert, Project, ProjectPhase, ProjectStatus } from '@/data/types'
+import { addDays, date, todayISO } from '@/lib/format'
+import { PHASES, phaseDef } from '@/lib/phases'
+import { GRUPOS, quando, situacaoProjeto, type SituacaoProjeto } from '@/lib/projetos'
 import { ProjectForm } from './ProjectForm'
 import { useProjectActions } from './useProjectActions'
 
@@ -61,132 +63,240 @@ export function ProjectMenu({ project, onEdit }: { project: Project; onEdit: () 
   )
 }
 
+type Item = { project: Project; s: SituacaoProjeto }
+
+/** Gestão de projetos: cada linha diz o que vem agora, e o que falta se resolve nela mesma. */
 export default function ProjectsPage() {
   const app = useApp()
   const { isAdmin } = useAuth()
+  const projects = useRows('projects')
   const phases = useRows('project_phases')
-  const projectsRows = useRows('projects')
+  const stages = useRows('launch_stages')
+  const tasks = useRows('tasks')
   const navigate = useNavigate()
   const [params, setParams] = useSearchParams()
-  const [view, setView] = useState<'cards' | 'list'>('cards')
   const [q, setQ] = useState('')
-  const [status, setStatus] = useState<ProjectStatus | 'all'>('all')
-  const [byPeriod, setByPeriod] = useState(false)
   const [showArchived, setShowArchived] = useState(false)
-  const [sort, setSort] = useState<'updated' | 'name' | 'start'>('updated')
   const [editing, setEditing] = useState<Project | null | 'new'>(params.get('novo') ? 'new' : null)
+  const [dating, setDating] = useState<Item | null>(null)
+  const [tasking, setTasking] = useState<Project | null>(null)
+  const hoje = todayISO()
 
-  const progressOf = (id: string) => phaseProgress(phases.rows.filter((p) => p.project_id === id))
-  const expertName = (id: string) => app.experts.find((e) => e.id === id)?.full_name ?? '—'
+  const items = useMemo<Item[]>(() => {
+    const dados = { tarefas: tasks.rows, etapas: stages.rows, fases: phases.rows }
+    return app.projects.filter((p) => p.archived === showArchived).map((project) => ({ project, s: situacaoProjeto(project, dados, hoje) }))
+  }, [app.projects, showArchived, tasks.rows, stages.rows, phases.rows, hoje])
 
-  const list = useMemo(() => {
-    const term = q.trim().toLowerCase()
-    return app.projects
-      .filter((p) => (showArchived ? p.archived : !p.archived))
-      .filter((p) => status === 'all' || p.status === status)
-      .filter((p) => !term || `${p.name} ${p.description} ${p.category}`.toLowerCase().includes(term))
-      .filter((p) => !byPeriod || ((p.start_date ?? '0000') <= app.period.to && (p.end_date ?? p.event_date ?? '9999') >= app.period.from))
-      .sort((a, b) => (sort === 'name' ? a.name.localeCompare(b.name, 'pt-BR') : sort === 'start' ? (b.start_date ?? '').localeCompare(a.start_date ?? '') : b.updated_at.localeCompare(a.updated_at)))
-  }, [app.projects, q, status, byPeriod, showArchived, sort, app.period])
+  const expertOf = (p: Project) => app.experts.find((e) => e.id === p.expert_id)
+  const term = q.trim().toLowerCase()
+  const visible = items
+    .filter(({ project: p }) => !term || `${p.name} ${p.category} ${expertOf(p)?.full_name ?? ''}`.toLowerCase().includes(term))
+    .sort((a, b) => (a.s.prazo ?? '9999').localeCompare(b.s.prazo ?? '9999') || a.project.name.localeCompare(b.project.name, 'pt-BR'))
+  const groups = showArchived
+    ? [{ value: 'arquivados', label: 'Arquivados', list: visible }]
+    : GRUPOS.map((g) => ({ ...g, list: visible.filter((i) => i.s.grupo === g.value) }))
+  const count = (g: SituacaoProjeto['grupo']) => items.filter((i) => i.s.grupo === g).length
+  const resumo = [
+    `${items.length} ${items.length === 1 ? 'projeto' : 'projetos'}`,
+    count('atencao') && `${count('atencao')} para resolver agora`,
+    count('sem_data') && `${count('sem_data')} sem data`,
+  ].filter(Boolean).join(' · ')
 
+  const loading = [projects, phases, stages, tasks].some((r) => r.loading && !r.rows.length)
+  const error = projects.error ?? phases.error ?? stages.error ?? tasks.error
   const close = () => {
     setEditing(null)
     if (params.get('novo')) setParams({})
   }
 
   return (
-    <div>
+    <div className="max-w-6xl">
       <PageHeader
-        eyebrow="Gestão"
         title="Projetos"
-        subtitle="Lançamentos acompanhados pela operação"
+        subtitle={loading ? 'Carregando' : showArchived ? 'Projetos fora da operação' : resumo}
         actions={isAdmin && <Button variant="primary" icon={Plus} onClick={() => setEditing('new')}>Novo projeto</Button>}
       />
-      <div className="flex flex-wrap items-center gap-2 mb-5">
-        <div className="relative flex-1 min-w-52 max-w-sm">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-3 mb-6">
+        <div className="relative w-full sm:w-72">
           <Search className="size-4 absolute left-3 top-1/2 -translate-y-1/2 text-faint" />
-          <Input className="pl-9" placeholder="Pesquisar projetos..." value={q} onChange={(e) => setQ(e.target.value)} />
+          <Input className="pl-9" aria-label="Buscar projeto ou expert" placeholder="Buscar projeto ou expert" value={q} onChange={(e) => setQ(e.target.value)} />
         </div>
         {isAdmin && (
-          <Select className="!w-auto" value={app.expertId} onChange={(e) => app.setExpertId(e.target.value)} aria-label="Filtrar por expert">
+          <Select className="!w-auto max-w-full" value={app.expertId} onChange={(e) => app.setExpertId(e.target.value)} aria-label="Filtrar por expert">
             <option value="all">Todos os experts</option>
             {app.experts.map((e) => <option key={e.id} value={e.id}>{e.full_name}</option>)}
           </Select>
         )}
-        <Select className="!w-auto" value={status} onChange={(e) => setStatus(e.target.value as ProjectStatus | 'all')} aria-label="Filtrar por status">
-          <option value="all">Todos os status</option>
-          {Object.entries(PROJECT_STATUS).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
-        </Select>
-        <Select className="!w-auto" value={sort} onChange={(e) => setSort(e.target.value as typeof sort)} aria-label="Ordenar">
-          <option value="updated">Última atualização</option>
-          <option value="name">Nome</option>
-          <option value="start">Data de início</option>
-        </Select>
-        <Checkbox checked={byPeriod} onChange={setByPeriod} label="Somente no período" />
-        <Checkbox checked={showArchived} onChange={setShowArchived} label="Arquivados" />
-        <div className="ml-auto">
-          <Segmented size="sm" value={view} onChange={setView} options={[{ value: 'cards', label: 'Cards', icon: LayoutGrid }, { value: 'list', label: 'Lista', icon: List }]} />
-        </div>
+        <Checkbox checked={showArchived} onChange={setShowArchived} label="Ver arquivados" />
       </div>
 
-      {projectsRows.loading ? (
-        <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-72" />)}</div>
-      ) : list.length === 0 ? (
-        <Card><EmptyState icon={FolderKanban} title={showArchived ? 'Nenhum projeto arquivado' : 'Nenhum projeto encontrado'} description={isAdmin ? 'Ajuste os filtros ou crie um novo projeto.' : 'Ajuste os filtros.'} action={isAdmin && !showArchived && <Button variant="primary" icon={Plus} onClick={() => setEditing('new')}>Criar projeto</Button>} /></Card>
-      ) : view === 'cards' ? (
-        <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
-          {list.map((p) => {
-            const prog = progressOf(p.id)
-            const expert = app.experts.find((e) => e.id === p.expert_id)
-            return (
-              <Card key={p.id} className="overflow-hidden flex flex-col hover:border-line-strong transition group cursor-pointer animate-fade-up" onClick={() => navigate(`/projetos/${p.id}`)}>
-                <div className="relative h-36 bg-surface-3">
-                  {p.cover_url ? <img src={p.cover_url} alt="" className="size-full object-cover group-hover:scale-[1.02] transition duration-500" /> : <div className="size-full grid place-items-center"><FolderKanban className="size-8 text-faint" /></div>}
-                  <div className="absolute inset-0 bg-gradient-to-t from-surface via-transparent" />
-                  <div className="absolute top-3 left-3 flex gap-1.5">{p.is_demo && <Badge tone="warning">Exemplo</Badge>}{p.archived && <Badge>Arquivado</Badge>}</div>
-                  <div className="absolute top-2 right-2">{isAdmin && <ProjectMenu project={p} onEdit={() => setEditing(p)} />}</div>
-                </div>
-                <div className="p-4 flex-1 flex flex-col gap-3">
-                  <div>
-                    <h3 className="font-bold leading-snug">{p.name}</h3>
-                    <div className="flex items-center gap-2 mt-1.5 text-xs text-muted"><Avatar src={expert?.photo_url} name={expert?.full_name ?? ''} size={20} />{expertName(p.expert_id)}</div>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-2" onClick={(e) => e.stopPropagation()}>
-                    <StatusSelect project={p} disabled={!isAdmin} />
-                    <Badge tone="accent">{phaseLabel(p.current_phase).split(' — ')[0]}</Badge>
-                  </div>
-                  <div>
-                    <div className="flex justify-between text-xs text-muted mb-1"><span>Escada V1–V8</span><span className="font-semibold text-ink">{pct(prog)}</span></div>
-                    <Progress value={prog} tone="accent" />
-                  </div>
-                  <div className="grid grid-cols-3 gap-2 text-xs mt-auto pt-2 border-t border-line">
-                    <div><div className="text-faint">Início</div><div className="font-semibold">{date(p.start_date)}</div></div>
-                    <div><div className="text-faint">Evento</div><div className="font-semibold">{date(p.event_date)}</div></div>
-                    <div><div className="text-faint">Meta</div><div className="font-semibold">{money(p.revenue_goal)}</div></div>
-                  </div>
-                </div>
-              </Card>
-            )
-          })}
-        </div>
+      {error && <div className="mb-5"><ErrorState message={error} onRetry={() => { projects.reload(); phases.reload(); stages.reload(); tasks.reload() }} /></div>}
+      {loading ? (
+        <div className="space-y-3">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-24" />)}</div>
+      ) : visible.length === 0 ? (
+        !error && <Card><EmptyState icon={FolderKanban} title={term ? 'Nenhum projeto com essa busca' : showArchived ? 'Nenhum projeto arquivado' : 'Nenhum projeto ainda'} description={term ? 'Confira a escrita ou limpe a busca.' : undefined} action={term ? <Button onClick={() => setQ('')}>Limpar busca</Button> : isAdmin && !showArchived && <Button variant="primary" icon={Plus} onClick={() => setEditing('new')}>Novo projeto</Button>} /></Card>
       ) : (
-        <DataTable
-          rows={list}
-          onRowClick={(p) => navigate(`/projetos/${p.id}`)}
-          columns={[
-            { key: 'name', header: 'Projeto', cell: (p) => <Link to={`/projetos/${p.id}`} className="font-semibold hover:text-primary">{p.name}</Link>, sortValue: (p) => p.name },
-            { key: 'expert', header: 'Expert', cell: (p) => expertName(p.expert_id), sortValue: (p) => expertName(p.expert_id) },
-            { key: 'status', header: 'Status', cell: (p) => <StatusSelect project={p} disabled={!isAdmin} /> },
-            { key: 'phase', header: 'Fase', cell: (p) => phaseLabel(p.current_phase) },
-            { key: 'prog', header: 'Progresso', align: 'right', cell: (p) => pct(progressOf(p.id)), sortValue: (p) => progressOf(p.id) },
-            { key: 'start', header: 'Início', cell: (p) => date(p.start_date), sortValue: (p) => p.start_date },
-            { key: 'goal', header: 'Meta', align: 'right', cell: (p) => money(p.revenue_goal), sortValue: (p) => p.revenue_goal },
-            { key: 'upd', header: 'Atualizado', cell: (p) => relative(p.updated_at), sortValue: (p) => p.updated_at },
-            ...(isAdmin ? [{ key: 'act', header: '', cell: (p: Project) => <ProjectMenu project={p} onEdit={() => setEditing(p)} /> }] : []),
-          ]}
-        />
+        <div className="space-y-8">
+          {groups.filter((g) => g.list.length).map((g) => (
+            <section key={g.value} aria-label={g.label}>
+              <h2 className="text-lg font-bold mb-3">{g.label} <span className="text-muted font-semibold tabular-nums">{g.list.length}</span></h2>
+              <Card className="divide-y divide-line">
+                {g.list.map((i) => (
+                  <ProjectRow
+                    key={i.project.id}
+                    item={i}
+                    expert={expertOf(i.project)}
+                    phases={phases.rows.filter((f) => f.project_id === i.project.id)}
+                    onEdit={() => setEditing(i.project)}
+                    onDate={() => setDating(i)}
+                    onTask={() => setTasking(i.project)}
+                  />
+                ))}
+              </Card>
+            </section>
+          ))}
+        </div>
       )}
       {editing && <ProjectForm project={editing === 'new' ? null : editing} onClose={close} onSaved={(p) => editing === 'new' && navigate(`/projetos/${p.id}`)} />}
+      {dating && <DateDialog item={dating} onClose={() => setDating(null)} />}
+      {tasking && <TaskDialog project={tasking} onClose={() => setTasking(null)} />}
     </div>
+  )
+}
+
+function ProjectRow({ item: { project: p, s }, expert, phases, onEdit, onDate, onTask }: { item: Item; expert?: Expert; phases: ProjectPhase[]; onEdit: () => void; onDate: () => void; onTask: () => void }) {
+  const { isAdmin } = useAuth()
+  const { archive } = useProjectActions()
+  const { run, busy } = useAction()
+  const manage = isAdmin && !p.archived
+  const late = s.dias !== null && s.dias < 0 && s.grupo !== 'parado'
+  const t = s.proximo.tarefa
+  const finish = () => run(async () => {
+    await backend.update('tasks', t!.id, { status: 'concluida' })
+    await invalidate('tasks', 'activity_log')
+  }, 'Tarefa concluída.')
+
+  return (
+    <article className="relative grid grid-cols-[64px_minmax(0,1fr)_40px] lg:grid-cols-[72px_minmax(0,1fr)_minmax(0,1.1fr)_150px_40px] xl:grid-cols-[72px_minmax(0,1.1fr)_minmax(0,1.2fr)_240px_40px] gap-x-4 lg:gap-x-6 gap-y-4 p-4 items-start lg:items-center transition hover:bg-surface-2/60">
+      <Portrait expert={expert} />
+      <div className="min-w-0 self-center">
+        <h3 className="font-bold text-[17px] leading-snug break-words"><Link to={`/projetos/${p.id}`} className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-primary">{p.name}</Link></h3>
+        <p className="text-sm text-muted mt-0.5">{expert?.full_name ?? 'Sem expert'}</p>
+        {p.is_demo && <Badge tone="warning" className="mt-1.5">Exemplo</Badge>}
+      </div>
+
+      <div className="min-w-0 col-span-3 lg:col-span-1 lg:order-none order-1">
+        <div className="flex items-start gap-3">
+          {t && manage && (
+            <button type="button" disabled={busy} onClick={finish} aria-label={`Concluir tarefa: ${t.title}`} title="Concluir tarefa" className="group relative mt-0.5 size-5 shrink-0 rounded-full border-2 border-line-strong grid place-items-center hover:border-success focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50 before:absolute before:-inset-2.5">
+              <Check className="size-3 text-success opacity-0 group-hover:opacity-100" />
+            </button>
+          )}
+          <div className="min-w-0">
+            <p className="text-sm font-semibold break-words">{s.proximo.texto}</p>
+            {t && (
+              <p className="text-xs text-muted mt-0.5">
+                {t.due_date ? <span className={clsx(s.atrasadas > 0 && 'text-danger font-semibold')}>{s.atrasadas > 0 ? `Venceu em ${date(t.due_date)}` : `Até ${date(t.due_date)}`}</span> : 'Sem prazo'}
+                {s.abertas > 1 && <> · <Link to={`/projetos/${p.id}?aba=tarefas`} className="relative underline underline-offset-2 hover:text-ink">mais {s.abertas - 1}</Link></>}
+              </p>
+            )}
+          </div>
+        </div>
+        <Phases phases={phases} />
+      </div>
+
+      <div className="col-span-3 lg:col-span-1 order-2 lg:order-none flex flex-wrap lg:flex-col items-center lg:items-start justify-between gap-2">
+        {s.prazo && (
+          <div>
+            <div className={clsx('text-sm font-bold', late && 'text-danger')}>{s.dias !== null && quando(s.dias)}</div>
+            <div className="text-xs text-muted tabular-nums">{date(s.prazo)}</div>
+          </div>
+        )}
+        {manage && (
+          <div className="relative flex flex-wrap gap-2">
+            {late ? (
+              <>
+                <Button size="sm" onClick={onDate}>Nova data</Button>
+                <Button size="sm" variant="ghost" onClick={() => archive(p, true)}>Arquivar</Button>
+              </>
+            ) : (
+              <>
+                {!s.prazo && <Button size="sm" icon={CalendarPlus} onClick={onDate}>Marcar data</Button>}
+                <Button size="sm" variant={s.prazo ? 'secondary' : 'ghost'} icon={ListPlus} onClick={onTask}>Tarefa</Button>
+              </>
+            )}
+          </div>
+        )}
+      </div>
+      <div className="col-start-3 row-start-1 lg:col-start-auto lg:row-start-auto justify-self-end">{isAdmin && <ProjectMenu project={p} onEdit={onEdit} />}</div>
+    </article>
+  )
+}
+
+function Portrait({ expert }: { expert?: Expert }) {
+  const cls = 'w-16 lg:w-[72px] h-20 rounded-xl bg-surface-3'
+  const initials = (expert?.full_name ?? '?').split(' ').filter(Boolean).slice(0, 2).map((x) => x[0]).join('').toUpperCase()
+  return expert?.photo_url
+    ? <img src={expert.photo_url} alt="" loading="lazy" className={clsx(cls, 'object-cover object-top')} />
+    : <div aria-hidden className={clsx(cls, 'grid place-items-center text-lg font-extrabold text-muted')}>{initials}</div>
+}
+
+/** As 8 fases da V8 em segmentos: cheio é concluída, contorno é a fase em andamento. */
+function Phases({ phases }: { phases: ProjectPhase[] }) {
+  const statusOf = (n: number) => phases.find((f) => f.phase_number === n)?.status
+  const done = phases.filter((f) => f.status === 'concluida').length
+  const current = phaseDef(phases.find((f) => f.status === 'andamento')?.phase_number)
+  const label = `${done} de 8 fases${current ? `, agora na ${current.code}` : ''}`
+  return (
+    <div className="flex items-center gap-3 mt-2.5">
+      <div className="flex gap-1 w-32 shrink-0" aria-hidden>
+        {PHASES.map((d) => {
+          const st = statusOf(d.number)
+          return <span key={d.number} title={`${d.code}, ${d.name}`} className={clsx('h-1.5 flex-1 rounded-full', st === 'concluida' ? 'bg-accent' : st === 'andamento' ? 'ring-1 ring-inset ring-accent' : 'bg-surface-3')} />
+        })}
+      </div>
+      <span className="text-xs text-muted">{label}</span>
+    </div>
+  )
+}
+
+function DateDialog({ item: { project: p, s }, onClose }: { item: Item; onClose: () => void }) {
+  const { run, busy } = useAction()
+  const [value, setValue] = useState('')
+  // Sem evento, mas com conclusão prevista, é a conclusão que muda.
+  const field = !p.event_date && p.end_date ? 'end_date' : 'event_date'
+  const early = !!value && !!p.start_date && value < p.start_date
+  const save = () => run(async () => {
+    await backend.update('projects', p.id, { [field]: value })
+    await invalidate('projects', 'activity_log')
+    onClose()
+  }, `${p.name}: ${date(value)}.`)
+  return (
+    <Modal open size="sm" onClose={onClose} title={s.prazo ? 'Nova data' : 'Marcar data'} subtitle={p.name} footer={<><Button variant="ghost" onClick={onClose}>Cancelar</Button><Button variant="primary" disabled={!value || early} loading={busy} onClick={save}>Salvar data</Button></>}>
+      <Field label={field === 'event_date' ? 'Data do evento' : 'Conclusão prevista'} error={early ? `O projeto começa em ${date(p.start_date)}. Escolha uma data depois disso.` : null}>
+        <Input autoFocus type="date" min={todayISO()} value={value} onChange={(e) => setValue(e.target.value)} />
+      </Field>
+    </Modal>
+  )
+}
+
+function TaskDialog({ project: p, onClose }: { project: Project; onClose: () => void }) {
+  const { run, busy } = useAction()
+  const [title, setTitle] = useState('')
+  const [due, setDue] = useState(addDays(todayISO(), 3))
+  const [who, setWho] = useState('')
+  const save = () => run(async () => {
+    await backend.insert('tasks', { project_id: p.id, phase_number: null, title: title.trim(), description: '', assignee: who.trim(), priority: 'media', start_date: todayISO(), due_date: due || null, status: 'a_fazer', checklist: [], sort_order: 0, is_demo: false })
+    await invalidate('tasks', 'activity_log')
+    onClose()
+  }, 'Tarefa criada.')
+  return (
+    <Modal open size="sm" onClose={onClose} title="Nova tarefa" subtitle={p.name} footer={<><Button variant="ghost" onClick={onClose}>Cancelar</Button><Button variant="primary" type="submit" form="nova-tarefa" disabled={!title.trim()} loading={busy}>Criar tarefa</Button></>}>
+      <form id="nova-tarefa" className="space-y-4" onSubmit={(e) => { e.preventDefault(); if (title.trim() && !busy) save() }}>
+        <Field label="O que precisa ser feito"><Input autoFocus value={title} onChange={(e) => setTitle(e.target.value)} /></Field>
+        <Field label="Prazo"><Input type="date" value={due} onChange={(e) => setDue(e.target.value)} /></Field>
+        <Field label="Responsável (opcional)"><Input value={who} onChange={(e) => setWho(e.target.value)} /></Field>
+      </form>
+    </Modal>
   )
 }

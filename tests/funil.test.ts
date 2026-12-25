@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Aviso, Cliente } from '@/data/types'
-import { avisosAbertos, chaveDe, linkSeguro, retornosDoDia, whatsapp } from './funil'
+import { avisosAbertos, chaveDe, linkSeguro, retornosDoDia, whatsapp } from '@/lib/funil'
 
 const c = (p: Partial<Cliente>) => ({ etapa: 'conversa', proximo_em: null, ...p }) as Cliente
 
