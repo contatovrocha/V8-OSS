@@ -12,6 +12,7 @@ import { ShieldOff } from 'lucide-react'
 
 const Hoje = lazy(() => import('./modules/hoje/HojePage'))
 const Clientes = lazy(() => import('./modules/clientes/ClientesPage'))
+const Medicos = lazy(() => import('./modules/medicos/MedicosPage'))
 const Cobranca = lazy(() => import('./modules/cobranca/CobrancaPage'))
 const Agentes = lazy(() => import('./modules/agentes/AgentesPage'))
 const Overview = lazy(() => import('./modules/overview/OverviewPage'))
@@ -67,6 +68,7 @@ function Shell() {
             <Route path="/" element={<Guard module="visao_geral"><Overview /></Guard>} />
             <Route path="/hoje" element={<Guard module="hoje"><Hoje /></Guard>} />
             <Route path="/clientes" element={<Guard module="clientes"><Clientes /></Guard>} />
+            <Route path="/medicos" element={<Guard module="medicos"><Medicos /></Guard>} />
             <Route path="/cobranca" element={<Guard module="cobranca"><Cobranca /></Guard>} />
             <Route path="/agentes" element={<Guard module="agentes"><Agentes /></Guard>} />
             <Route path="/comercial" element={<Guard module="comercial"><Comercial /></Guard>} />

@@ -2,7 +2,7 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { BackendError, type Backend, type ChangeEvent, type Filter, type NewUserInput, type PublicBrandDoc, type PublicEventPage, type PublicGallery, type RpcName, type SignUpInput } from '../backend'
 import type { Profile, Row, TableName } from '../types'
 
-const FUNCTION_RPCS: RpcName[] = ['create_user', 'meta_connect_url', 'meta_sync', 'invite_member', 'invite_link']
+const FUNCTION_RPCS: RpcName[] = ['create_user', 'meta_connect_url', 'meta_sync', 'invite_member', 'invite_link', 'buscar_medicos']
 const PAGE = 1000
 
 function wrap(e: { message: string; code?: string } | null): never | void {
@@ -251,7 +251,7 @@ export class SupabaseBackend implements Backend {
 
   async rpc<R = unknown>(name: RpcName, args: Record<string, unknown>): Promise<R> {
     if (FUNCTION_RPCS.includes(name)) {
-      const fn = name === 'create_user' ? 'admin-create-user' : name === 'meta_connect_url' ? 'meta-oauth' : name === 'invite_member' || name === 'invite_link' ? 'invite-member' : 'meta-sync'
+      const fn = name === 'create_user' ? 'admin-create-user' : name === 'meta_connect_url' ? 'meta-oauth' : name === 'invite_member' || name === 'invite_link' ? 'invite-member' : name === 'buscar_medicos' ? 'buscar-medicos' : 'meta-sync'
       const { data, error } = await this.client.functions.invoke(fn, { body: { action: name, ...args } })
       if (error) {
         const status = (error as { context?: Response }).context?.status

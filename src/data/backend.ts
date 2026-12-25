@@ -12,6 +12,7 @@ export type RpcName =
   | 'meta_sync'
   | 'invite_member'
   | 'invite_link'
+  | 'buscar_medicos'
   | 'publish_campaign_page'
   | 'v8_conferir_agora'
   | 'v8_painel_cobranca'

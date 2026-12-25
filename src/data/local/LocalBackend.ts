@@ -555,6 +555,8 @@ export class LocalBackend implements Backend {
         this.persist(['projects', 'pages'])
         return slug as R
       }
+      case 'buscar_medicos':
+        throw new BackendError('A busca de médicos só funciona com o Supabase configurado.', 'integration_pending')
       case 'invite_link':
         throw new BackendError('Links de convite só funcionam com o Supabase configurado.', 'integration_pending')
       case 'meta_connect_url':

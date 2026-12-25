@@ -1,6 +1,6 @@
 import {
   BarChart3, Bot, Briefcase, Calendar, CheckSquare, ClipboardList, Compass, Contact, FileText, FolderKanban, Gauge, Gem, Globe, Handshake, Heart,
-  Image, LayoutGrid, Lightbulb, ListChecks, Megaphone, MessageSquare, Mic, Package, Receipt, Rocket, Settings, Sparkles, Star, Target, Trophy, Users,
+  Image, LayoutGrid, Lightbulb, ListChecks, Megaphone, MessageSquare, Mic, Package, Receipt, Rocket, Settings, Sparkles, Star, Stethoscope, Target, Trophy, Users,
   Video, Wallet, type LucideIcon,
 } from 'lucide-react'
 
@@ -13,11 +13,12 @@ export interface NavItem {
 }
 
 /** Módulos da própria V8: só administradores veem. */
-export const ADMIN_MODULES = ['hoje', 'clientes', 'cobranca', 'agentes', 'comercial']
+export const ADMIN_MODULES = ['hoje', 'clientes', 'medicos', 'cobranca', 'agentes', 'comercial']
 
 export const NATIVE_NAV: NavItem[] = [
   { key: 'hoje', label: 'Hoje', path: '/hoje', icon: ListChecks, position: 0.1 },
   { key: 'clientes', label: 'Clientes', path: '/clientes', icon: Contact, position: 0.2 },
+  { key: 'medicos', label: 'Médicos', path: '/medicos', icon: Stethoscope, position: 0.25 },
   { key: 'cobranca', label: 'Cobrança', path: '/cobranca', icon: Receipt, position: 0.3 },
   { key: 'agentes', label: 'Agentes', path: '/agentes', icon: Bot, position: 0.4 },
   { key: 'visao_geral', label: 'Visão Geral', path: '/', icon: Gauge, position: 1 },
