@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="favicon.png">
+<title>Quanto custa esperar · E-commerce Million</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap">
+<style>
+/* Calculadora "quanto custa esperar": Montserrat pesada, preto e dourado da E-commerce Million, calendário creme com círculos dourados, contador estilo placar */
+:root{--bg:#050505;--bg2:#0e0d0b;--card:#f6f2e9;--ink:#17140f;--mut:#b8b0a0;--soft:#948b78;--red:#d4a64a;--red2:#f3d58a;--line:#2a251c;--ok:#d4a64a;--gold-d:#9c7426;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 520px at 50% -8%,rgba(212,166,74,.16),transparent 60%),linear-gradient(180deg,#0b0a08,var(--bg) 40%,#0d0a05);color:#fff;font:500 15px/1.5 Montserrat,system-ui,sans-serif;min-height:100vh}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1120px;margin:0 auto;padding:30px max(16px,env(safe-area-inset-left)) 60px}
+.links{text-align:right}.links a{color:var(--mut);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:7px 13px;font:700 12px Montserrat,sans-serif}.links a:hover{color:#fff;border-color:var(--red)}
+.hero{text-align:center;margin:10px 0 26px}
+.brand{font:800 12px Montserrat,sans-serif;letter-spacing:.24em;color:var(--mut);text-transform:uppercase}
+h1{font:900 clamp(34px,6vw,64px)/1.04 Montserrat,sans-serif;letter-spacing:-.025em;margin:10px 0 0}
+h1 span{display:block;background:linear-gradient(90deg,#9c7426,#f3d58a 55%,#d4a64a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font:700 clamp(17px,2.2vw,24px)/1.3 Montserrat,sans-serif;margin:16px auto 0;max-width:680px;color:#eef0f5}
+.grid{display:grid;grid-template-columns:330px minmax(0,1fr);gap:20px;align-items:start}
+.grid>*{min-width:0}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:20px}
+.panel h2{font:800 12px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--red2);margin:0 0 6px}
+label{display:block;font:700 12.5px Montserrat,sans-serif;color:#d9dce6;margin:13px 0 5px}
+label small{font-weight:500;color:var(--soft)}
+.in{display:flex;align-items:center;background:#090807;border:1.5px solid #3a3020;border-radius:12px;padding:0 12px}
+.in:focus-within{border-color:var(--red)}
+.in span{color:var(--soft);font:700 14px Montserrat,sans-serif}
+.in input,.in select{flex:1;min-width:0;width:100%;background:none;border:0;outline:0;color:#fff;font:800 18px Montserrat,sans-serif;padding:11px 6px;text-overflow:ellipsis}
+.in select{padding-left:0;cursor:pointer;font-size:15px}.in select option{background:#121110}
+.hint{font-size:12px;color:var(--soft);margin-top:4px;font-weight:600}
+[hidden]{display:none!important}
+/* calendário */
+.cal{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.55),0 6px 0 #b9a77e;position:relative}
+.cal::before,.cal::after{content:"";position:absolute;top:-10px;width:7px;height:22px;border-radius:6px;background:linear-gradient(90deg,#9c7426,#f6dc95,#9c7426);z-index:2}
+.cal::before{left:13%}.cal::after{right:13%}
+.cal-h{background:linear-gradient(180deg,#1a160e,#0b0a08);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px 12px 9px;border-bottom:3px solid var(--red);font:800 15px Montserrat,sans-serif;letter-spacing:.22em}
+.cal-h span{flex:1;text-align:center}.cal-h span em{font-style:normal;color:var(--mut);letter-spacing:.06em;margin-left:8px}
+.nav{width:34px;height:34px;border-radius:50%;border:1.5px solid #5a4824;background:none;color:var(--red2);font:800 20px Montserrat,sans-serif;cursor:pointer;line-height:1}.nav:hover{background:rgba(212,166,74,.15)}
+.cal-w{display:grid;grid-template-columns:repeat(7,1fr);padding:10px 12px 0;font:700 12px Montserrat,sans-serif;color:var(--soft);text-align:center}
+.cal-b{padding:6px 12px 10px;display:grid;grid-template-columns:repeat(7,1fr);gap:4px 2px}
+.d{display:flex;flex-direction:column;align-items:center;position:relative;min-height:42px}
+.d b{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:800 14px Montserrat,sans-serif;color:var(--ink)}
+.d.past b{color:#c9bfa8}.d.out{visibility:hidden}
+.d.wait b{border:2px solid #c99a45}
+.d.today b{background:#e9e1cf;outline:2px dashed #9c7426;outline-offset:2px}
+.d.metodo b{background:linear-gradient(180deg,#f6dc95,#d4a64a 55%,#b88a33);color:#1a1205;box-shadow:0 6px 16px rgba(212,166,74,.55);transform:scale(1.1)}
+.d.ritmo b{background:var(--ink);color:var(--red2);border:2px solid #c99a45}
+.d.pago b{background:#f5f2ea;border:2px solid var(--ink);color:var(--ink)}
+.d .tag{position:absolute;top:40px;white-space:nowrap;background:var(--ink);color:#fff;font:800 9.5px Montserrat,sans-serif;padding:3px 7px;border-radius:6px;z-index:1}
+.d .tag::before{content:"";position:absolute;top:-5px;left:50%;margin-left:-5px;border:5px solid transparent;border-top:0;border-bottom-color:var(--ink)}
+.d.metodo .tag{background:#b88a33;color:#1a1205}.d.metodo .tag::before{border-bottom-color:#b88a33}
+.d.withtag{margin-bottom:18px}
+.d.fut{cursor:pointer}.d.fut:hover b{background:rgba(212,166,74,.25)}
+.d.sel b,.d.sel:hover b{background:#17140f;color:#f3d58a;outline:3px solid #d4a64a;outline-offset:2px;transform:scale(1.12)}.d.sel .tag{background:#d4a64a;color:#1a1205}.d.sel .tag::before{border-bottom-color:#d4a64a}
+.proj{display:flex;align-items:center;gap:14px;white-space:nowrap;overflow:hidden;background:rgba(212,166,74,.1);border:1px solid #6d5a2e;border-radius:12px;padding:8px 12px;font:700 12.5px Montserrat,sans-serif;color:#eee6d3}.proj b{color:#f3d58a;font-weight:900}.proj .x{margin-left:auto;background:none;border:1px solid #6d5a2e;color:#f3d58a;border-radius:99px;padding:0 8px;font:800 15px/22px Montserrat,sans-serif;cursor:pointer}
+.d:nth-child(7n) .tag,.d:nth-child(7n-1) .tag{right:-2px}.d:nth-child(7n) .tag::before,.d:nth-child(7n-1) .tag::before{left:auto;right:12px;margin-left:0}
+.d:nth-child(7n+1) .tag,.d:nth-child(7n+2) .tag{left:-2px}.d:nth-child(7n+1) .tag::before,.d:nth-child(7n+2) .tag::before{left:12px;margin-left:0}
+.jump{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:4px 12px 10px}
+.jump button{border:1.5px solid #d8cdb5;background:#fff;border-radius:99px;padding:5px 11px;font:700 11.5px Montserrat,sans-serif;color:var(--ink);cursor:pointer}
+.jump button.on{background:var(--ink);color:var(--red2);border-color:var(--ink)}
+.cal-n{font:700 11px Montserrat,sans-serif;color:var(--soft);text-align:center;padding:0 12px 10px}
+.q{font:800 clamp(18px,2.4vw,24px)/1.3 Montserrat,sans-serif;text-align:center;margin:24px 0 16px}
+/* placar */
+.score{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap}
+.score .lbl{font:900 18px Montserrat,sans-serif;letter-spacing:.06em;text-align:center}
+.score .lbl small{display:block;font:800 11px Montserrat,sans-serif;letter-spacing:.32em;color:#e9ebf1;margin-top:6px}
+.flip{display:flex;gap:6px;margin-top:6px;justify-content:center}
+.flip i{font-style:normal;min-width:44px;height:60px;padding:0 6px;border-radius:7px;background:linear-gradient(180deg,#fbf8f1 50%,#ece5d6 50%);color:var(--ink);display:grid;place-items:center;font:900 40px Montserrat,sans-serif;position:relative;box-shadow:0 4px 0 #b9a77e}
+.flip i::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:rgba(17,19,28,.55)}
+.flip i.r{background:linear-gradient(180deg,#f3d58a 50%,#d4a64a 50%);color:#1a1205;box-shadow:0 4px 0 #8a6420}
+.flip i.s{min-width:auto;background:none;box-shadow:none;color:#fff;padding:0 2px}.flip i.s::after{display:none}
+.vbar{width:3px;height:74px;background:var(--red);border-radius:2px}
+.score .side{font:800 clamp(20px,2.6vw,28px)/1.2 Montserrat,sans-serif}
+.score .side span{display:block;font:700 14px Montserrat,sans-serif;color:var(--mut);margin-top:4px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.k.pay{border-color:#6d5a2e;background:rgba(212,166,74,.08)}.k.pay b{color:var(--red2)}
+.chart{margin:16px 0 26px;border:1px solid var(--line);border-radius:16px;background:var(--bg2);padding:10px 12px 4px}.chart svg{display:block;width:100%;height:auto}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font:600 12px Montserrat,sans-serif;color:var(--mut);padding:4px 4px 6px}.leg i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.k{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--bg2);text-align:center}
+.k small{display:block;font:800 11px Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.k b{display:block;font:900 32px Montserrat,sans-serif;margin-top:2px}.k i{font-style:normal;font:600 12.5px Montserrat,sans-serif;color:var(--mut)}
+.k.bad b{color:#f5f2ea}.k.ok b{color:var(--red2)}
+.aviso{margin-top:12px;font:500 12.5px/1.5 Montserrat,sans-serif;color:var(--soft)}.aviso b{color:var(--mut)}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+@media (max-width:560px){.cal-h{font-size:13px;letter-spacing:.14em}.cal-b,.cal-w{padding-left:6px;padding-right:6px}.d b{width:32px;height:32px;font-size:13px}.d .tag{font-size:9px;padding:3px 6px}.flip i{min-width:34px;height:48px;font-size:30px}.vbar{display:none}.kpis{grid-template-columns:1fr}}
+
+/* ===== tela única 16:9: palco de 1600x900 escalado para caber na tela, sem rolar ===== */
+html.fit,html.fit body{height:100%;overflow:hidden}
+html.fit .stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;padding:26px 34px 24px;display:flex;flex-direction:column;gap:18px}
+html.fit .hero{display:flex;justify-content:space-between;align-items:flex-end;text-align:left;margin:0;gap:30px}
+html.fit h1{font-size:40px;line-height:1.08;margin:4px 0 0}html.fit h1 span{display:block}
+html.fit .hero p{font-size:19px;margin:0;max-width:430px;text-align:right;color:#d9d3c4}
+html.fit .grid{flex:1;min-height:0;display:grid;grid-template-columns:300px minmax(0,1fr) 430px;gap:18px;align-items:stretch}
+html.fit .panel{padding:16px 18px;overflow:hidden}
+html.fit label{margin:9px 0 4px;font-size:12px}
+html.fit .in input,html.fit .in select{padding:8px 6px;font-size:16px}html.fit .in select{font-size:13px}
+html.fit .hint{font-size:11px;margin-top:3px}
+html.fit .mid{display:flex;flex-direction:column;gap:14px;min-height:0}
+html.fit .score{flex-wrap:nowrap;justify-content:center;gap:34px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 20px}
+html.fit .kpis{margin-top:0}
+html.fit .score .side{font-size:26px;white-space:nowrap}html.fit .score .lbl small{letter-spacing:.2em;white-space:nowrap}
+html.fit .k{padding:10px 12px}html.fit .k b{font-size:28px}
+html.fit .chart{margin:0;flex:1;min-height:0;display:flex;flex-direction:column}
+html.fit .chart svg{flex:1;min-height:0;height:100%}
+html.fit .right{display:flex;flex-direction:column;gap:10px;min-height:0}
+html.fit .cal{flex:1;display:flex;flex-direction:column}
+html.fit .cal-b{flex:1;align-content:space-evenly}
+html.fit .aviso{margin:0;font-size:11px;line-height:1.4}
+/* fora da tela única (celular em pé): rolagem normal */
+html:not(.fit) .stage{max-width:1120px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-left)) 50px}
+html:not(.fit) .grid{display:grid;grid-template-columns:1fr;gap:18px}
+html:not(.fit) .mid,html:not(.fit) .right{display:flex;flex-direction:column;gap:16px}
+html:not(.fit) .chart{margin:0}
+</style></head><body>
+<div class="stage" id="stage">
+  <header class="hero">
+    <div><div class="brand">E-commerce Million</div>
+    <h1>Vamos acelerar seu crescimento. <span>Nossa meta é bater a sua!</span></h1></div>
+    <p>Quanto lucro a sua operação deixa na mesa enquanto cresce no ritmo de hoje?</p>
+  </header>
+  <div class="grid">
+    <form class="panel" id="f" autocomplete="off" onsubmit="return false">
+      <h2>Seus números</h2>
+      <label for="fat">Faturamento hoje <small>por mês</small></label>
+      <div class="in"><span>R$</span><input id="fat" class="num" inputmode="numeric" value="30.000"></div>
+      <label for="cres">Quanto cresceu nos últimos 6 meses <small>no total</small></label>
+      <div class="in"><span>R$</span><input id="cres" class="num" inputmode="numeric" value="12.000"></div>
+      <div class="hint" id="cresH">Ritmo atual: R$ 2.000 por mês</div>
+      <label for="meta">Meta de faturamento <small>por mês</small></label>
+      <div class="in"><span>R$</span><input id="meta" class="num" inputmode="numeric" value="100.000"></div>
+      <label for="marg">Margem de lucro</label>
+      <div class="in"><input id="marg" class="num" inputmode="decimal" value="15"><span>%</span></div>
+      <h2 style="margin-top:22px">Com a E-commerce Million</h2>
+      <label for="kx">Crescimento dos mentorados <small>em 6 meses</small></label>
+      <div class="in"><select id="kx"><option value="2" selected>2x · conservador</option><option value="2.5">2,5x · média</option><option value="3">3x · acima da média</option></select></div>
+      <div class="hint" id="kxH">Nossos mentorados crescem de 2 a 3 vezes em 6 meses.</div>
+      <label for="invSel">Investimento</label>
+      <div class="in"><span>R$</span><select id="invSel"><option value="11290">11.290 · Mentoria Start E-commerce Pro</option><option value="57800" selected>57.800 · Consultoria Marketplaces</option><option value="98000">98.000 · Business Pro 360</option><option value="x">Outro valor</option></select></div>
+      <div class="in" id="invBox" style="margin-top:8px" hidden><span>R$</span><input id="inv" class="num" inputmode="numeric" value="57.800"></div>
+    </form>
+    <section class="mid">
+      <div class="score num">
+        <div class="lbl">LUCRO NA MESA<div class="flip" id="flip"></div><small>EM 12 MESES NO RITMO DE HOJE</small></div>
+        <div class="vbar"></div>
+        <div class="side" id="side"></div>
+      </div>
+      <div class="kpis num">
+        <div class="k bad"><small>No ritmo de hoje</small><b id="kA">—</b><i id="kAi"></i></div>
+        <div class="k ok"><small>Com o método</small><b id="kB">—</b><i id="kBi"></i></div>
+        <div class="k pay"><small>Investimento se paga</small><b id="kP">—</b><i id="kPi"></i></div>
+      </div>
+      <div class="chart">
+        <div class="proj" id="proj" hidden></div>
+        <div class="leg"><span><i style="background:#c4b99f"></i>Ritmo de hoje</span><span><i style="background:#f3d58a"></i>Com o método</span><span><i style="background:#f3d58a;opacity:.5"></i>Meta</span><span><i style="background:rgba(212,166,74,.35);height:10px"></i>Faturamento que se perde em 12 meses</span><span><i style="background:#fff;opacity:.7"></i>Investimento pago</span></div>
+        <svg id="g" viewBox="0 0 760 280" role="img" aria-label="Gráfico do faturamento mês a mês no ritmo de hoje e com o método"></svg>
+      </div>
+    </section>
+    <section class="right">
+      <div class="cal">
+        <div class="cal-h"><button type="button" class="nav" id="calPrev" aria-label="Mês anterior">‹</button><span id="calH">—</span><button type="button" class="nav" id="calNext" aria-label="Próximo mês">›</button></div>
+        <div class="cal-w"><span>dom</span><span>seg</span><span>ter</span><span>qua</span><span>qui</span><span>sex</span><span>sáb</span></div>
+        <div class="cal-b num" id="calB"></div>
+        <div class="jump" id="jump"></div>
+        <div class="cal-n" id="calN"></div>
+      </div>
+      <p class="aviso"><b>Como a conta é feita:</b> no ritmo de hoje, o faturamento segue crescendo o mesmo valor por mês dos últimos 6 meses. Com o método, ele multiplica de 2 a 3 vezes em 6 meses, como a média dos nossos mentorados, e depois mantém o ganho médio desses 6 meses. O lucro na mesa é a diferença entre os dois caminhos nos 12 meses do programa, vezes a margem. O investimento se paga quando esse lucro novo, somado mês a mês, chega no valor investido. Tocando numa data futura, o gráfico projeta até ela com o mesmo investimento. É uma simulação com base nos resultados dos mentorados, não uma garantia de resultado.</p>
+    </section>
+  </div>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var num=function(id){return +String($(id).value).replace(/\./g,'').replace(',','.').replace(/[^\d.]/g,'')||0};
+var brl=function(v){return 'R$ '+Math.round(v).toLocaleString('pt-BR')};
+var kbrl=function(v){v=Math.round(v);return v>=1e6?'R$ '+(v/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi':v>=1e3?'R$ '+Math.round(v/1e3).toLocaleString('pt-BR')+' mil':'R$ '+v};
+var mes=function(n){n=Math.ceil(n);return n+' '+(n===1?'mês':'meses')};
+var MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+['fat','cres','meta','inv'].forEach(function(i){$(i).addEventListener('blur',function(){var v=num(i);$(i).value=v?v.toLocaleString('pt-BR'):''})});
+$('invSel').onchange=function(){$('invBox').hidden=this.value!=='x';calc()};
+var META=0,CAP=60,WIN=12,SEL=null,EV={},VIEW=null,MESL=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+var same=function(a,b){return a&&b&&a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate()};
+var fd=function(x){return x?String(x.getDate()).padStart(2,'0')+'/'+String(x.getMonth()+1).padStart(2,'0')+'/'+x.getFullYear():''};
+function renderCal(){
+  var y=VIEW.y,m=VIEW.m,first=new Date(y,m,1),days=new Date(y,m+1,0).getDate(),pad=first.getDay();
+  $('calH').innerHTML=MESL[m].toUpperCase()+' <em>'+y+'</em>';
+  var h='';for(var i=0;i<pad;i++)h+='<div class="d out"><b></b></div>';
+  for(var dd=1;dd<=days;dd++){var x=new Date(y,m,dd),c='d',tag='';
+    if(x<EV.hoje)c+=' past';else if(x>EV.hoje)c+=' fut';
+    if(same(x,SEL)){c+=' sel withtag';tag='projeção'}else
+    if(same(x,EV.metodo)){c+=' metodo withtag';tag='meta com o método'}
+    else if(same(x,EV.ritmo)){c+=' ritmo withtag';tag='ritmo de hoje'}
+    else if(same(x,EV.pago)){c+=' pago withtag';tag='investimento pago'}
+    else if(same(x,EV.hoje)){c+=' today withtag';tag='hoje'}
+    else if(EV.metodo&&x>EV.metodo&&(EV.never||(EV.ritmo&&x<EV.ritmo)))c+=' wait';
+    h+='<div class="'+c+'"><b>'+dd+'</b>'+(tag?'<span class="tag">'+tag+'</span>':'')+'</div>'}
+  $('calB').innerHTML=h;
+  $('calB').querySelectorAll('.d.fut').forEach(function(el){el.onclick=function(){var dd=+el.querySelector('b').textContent,x=new Date(VIEW.y,VIEW.m,dd);SEL=same(x,SEL)?null:x;calc()}});
+  var J=[['hoje','Hoje'],['metodo','Meta com o método'],['pago','Investimento pago'],['ritmo','Ritmo de hoje']].filter(function(j){return EV[j[0]]});
+  $('jump').innerHTML=J.map(function(j){var on=EV[j[0]].getFullYear()===y&&EV[j[0]].getMonth()===m;return '<button type="button" data-k="'+j[0]+'" class="'+(on?'on':'')+'">'+j[1]+' · '+fd(EV[j[0]]).slice(3)+'</button>'}).join('');
+  $('jump').querySelectorAll('button').forEach(function(b){b.onclick=function(){var t=EV[b.dataset.k];VIEW={y:t.getFullYear(),m:t.getMonth()};renderCal()}});
+  var dias=function(a,b){return Math.round((b-a)/864e5)};
+  if(SEL){$('calN').textContent='Projeção até '+fd(SEL)+'. Toque de novo na data para limpar.';return}
+  $('calN').textContent=!EV.metodo?'O faturamento já está na meta.':
+    'Faltam '+dias(EV.hoje,EV.metodo)+' dias para a meta com o método ('+fd(EV.metodo)+'). '+(EV.never?'No ritmo de hoje, a meta não chega nem em 5 anos.':'No ritmo de hoje, só em '+fd(EV.ritmo)+': '+dias(EV.metodo,EV.ritmo)+' dias a mais esperando. Cada círculo dourado é um dia de espera. Toque numa data futura para ver a projeção.');
+}
+function mv(n){VIEW.m+=n;if(VIEW.m<0){VIEW.m=11;VIEW.y--}if(VIEW.m>11){VIEW.m=0;VIEW.y++}renderCal()}
+function flip(v){var t=Math.round(v),s;if(t>=1e6){s=(t/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1});s=s+'M'}else if(t>=1e3){s=Math.round(t/1e3)+'K'}else s=String(t);
+  var h='<i class="s">R$</i>';s.split('').forEach(function(c){h+=(c==='K'||c==='M')?'<i class="r">'+c+'</i>':c===','?'<i class="s">,</i>':'<i>'+c+'</i>'});$('flip').innerHTML=h}
+function calc(){
+  var F=num('fat'),C=num('cres'),M=num('meta'),mg=num('marg')/100,K=+$('kx').value||2,inv=$('invSel').value==='x'?num('inv'):+$('invSel').value;
+  var g=C/6,gap=Math.max(0,M-F);META=M;$('cresH').textContent='Ritmo atual: '+brl(g)+' por mês';
+  // ritmo de hoje: segue crescendo o mesmo valor por mês
+  var cur=function(t){return F+g*t};
+  // com o método: multiplica por K em 6 meses (média dos mentorados) e depois mantém o ganho médio mensal desses 6 meses
+  var F6=F*K,gm=(F6-F)/6,met=function(t){return t<=6?F*Math.pow(K,t/6):F6+gm*(t-6)};
+  var mA=g>0?gap/g:Infinity,never=!(mA<=CAP);
+  var mB=gap===0?0:F<=0?Infinity:M<=F6?6*Math.log(M/F)/Math.log(K):6+(M-F6)/gm;
+  var extra=0;for(var t=1;t<=WIN;t++)extra+=Math.max(0,met(t)-cur(t));
+  var lucro=extra*mg,mult=inv>0?lucro/inv:0;
+  var acc=0,PB=0;if(inv>0&&mg>0){for(var u=1;u<=CAP;u++){acc+=Math.max(0,met(u)-cur(u))*mg;if(acc>=inv){PB=u;break}}}
+  var H=Math.max(WIN,Math.min(24,isFinite(mB)?Math.ceil(mB):WIN),PB&&PB<=24?PB:0);
+  var T0=new Date();T0.setHours(0,0,0,0);
+  var addM=function(n){var x=new Date(T0);var dd=x.getDate();x.setDate(1);x.setMonth(x.getMonth()+n);x.setDate(Math.min(dd,new Date(x.getFullYear(),x.getMonth()+1,0).getDate()));return x};
+  var addF=function(n){return new Date(T0.getTime()+Math.round(n*30.4375)*864e5)};
+  EV={hoje:T0,metodo:(gap&&isFinite(mB))?addF(mB):null,ritmo:(gap&&!never)?addF(mA):null,pago:PB?addM(PB):null,never:never};
+  if(VIEW===null)VIEW={y:T0.getFullYear(),m:T0.getMonth()};
+  renderCal();
+  var P=null;
+  if(SEL&&SEL<=T0)SEL=null;
+  if(SEL){var Ts=(SEL-T0)/864e5/30.4375,ex=0;
+    for(var q=1;q<=Math.floor(Ts);q++)ex+=Math.max(0,met(q)-cur(q));
+    ex+=Math.max(0,met(Ts)-cur(Ts))*(Ts-Math.floor(Ts));
+    P={Ts:Ts,luc:ex*mg};
+    $('proj').hidden=false;
+    $('proj').innerHTML='<span>Em <b>'+fd(SEL)+'</b></span><span>Método <b>'+kbrl(met(Ts))+'/mês</b></span><span>Ritmo de hoje <b>'+kbrl(cur(Ts))+'/mês</b></span><span>Lucro a mais <b>'+kbrl(P.luc)+'</b></span><button type="button" class="x" id="projX" aria-label="Limpar projeção">×</button>';
+    $('projX').onclick=function(){SEL=null;calc()};
+  }else $('proj').hidden=true;
+  flip(lucro);draw(H,cur,met,M,F,PB,P);
+  $('kxH').textContent='De '+kbrl(F)+' para '+kbrl(F6)+' por mês em 6 meses. Nossos mentorados crescem de 2 a 3 vezes.';
+  if(!inv||mg<=0){$('kP').textContent='—';$('kPi').textContent=''}
+  else if(PB){$('kP').textContent='no mês '+PB;$('kPi').textContent='em '+fd(EV.pago)+', com o lucro novo'}
+  else{$('kP').textContent='+ de 5 anos';$('kPi').textContent='o lucro novo não cobre o investimento'}
+  $('side').innerHTML='+'+kbrl(extra)+' de faturamento<span>'+(inv?'lucro de '+mult.toLocaleString('pt-BR',{maximumFractionDigits:1})+'x o investimento de '+brl(inv)+' em 12 meses':'')+'</span>';
+  $('kA').textContent=gap===0?'já chegou':never?'+ de 5 anos':mes(mA);
+  $('kAi').textContent=gap===0?'':never?(g>0?'nesse ritmo':'sem crescimento, não chega'):'crescendo '+brl(g)+'/mês';
+  $('kB').textContent=gap===0?'já chegou':isFinite(mB)?mes(mB):'—';$('kBi').textContent=K.toLocaleString('pt-BR')+'x em 6 meses, como os mentorados';
+}
+function draw(H,cur,met,M,F,PB,P){
+  if(P)H=Math.max(2,Math.ceil(P.Ts));var SH=Math.min(H,WIN);
+  var sv=$('g'),W=Math.max(300,Math.round(sv.clientWidth||760)),Hh=Math.max(180,Math.round(sv.clientHeight||280));if(!document.documentElement.classList.contains('fit')){W=760;Hh=280}sv.setAttribute('viewBox','0 0 '+W+' '+Hh);var L=58,R=12,T=12,B=30,w=W-L-R,h=Hh-T-B,mx=Math.max(M,met(H),cur(H))*1.08,mn=Math.max(0,F*0.85);if(mx<=mn)mx=mn+1;
+  var X=function(t){return L+w*t/H},Y=function(v){return T+h*(1-(v-mn)/(mx-mn))},pc=[],pm=[];
+  var ac=[],am=[];for(var t=0;t<=H;t++){if(t<=SH){ac.push(X(t).toFixed(1)+','+Y(cur(t)).toFixed(1));am.push(X(t).toFixed(1)+','+Y(met(t)).toFixed(1))}pc.push(X(t).toFixed(1)+','+Y(cur(t)).toFixed(1));pm.push(X(t).toFixed(1)+','+Y(met(t)).toFixed(1))}
+  var s='';for(var i=0;i<=4;i++){var v=mn+(mx-mn)*i/4,y=Y(v);s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="#2a251c"/><text x="'+(L-8)+'" y="'+(y+4)+'" fill="#948b78" font-size="11" text-anchor="end" font-family="Montserrat" font-weight="600">'+kbrl(v).replace('R$ ','')+'</text>'}
+  var step=H<=12?1:H<=18?2:H<=24?3:H<=36?6:12;for(var m=0;m<=H;m+=step)s+='<text x="'+X(m)+'" y="'+(Hh-10)+'" fill="#948b78" font-size="11" text-anchor="middle" font-family="Montserrat" font-weight="600">'+(m===0?'hoje':m+'m')+'</text>';
+  s+='<polygon points="'+am.concat(ac.slice().reverse()).join(' ')+'" fill="rgba(212,166,74,.22)"/>';if(H>WIN){var wx=X(WIN);s+='<line x1="'+wx+'" x2="'+wx+'" y1="'+T+'" y2="'+(T+h)+'" stroke="#948b78" stroke-dasharray="2 4"/><text x="'+(wx-6)+'" y="'+(T+12)+'" fill="#948b78" font-size="11" text-anchor="end" font-family="Montserrat" font-weight="700">12 meses</text>'}
+  var MT=META;s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(MT)+'" y2="'+Y(MT)+'" stroke="#f3d58a" stroke-opacity=".5" stroke-dasharray="5 5"/>';
+  s+='<polyline points="'+pc.join(' ')+'" fill="none" stroke="#c4b99f" stroke-width="3" stroke-linejoin="round"/>';
+  s+='<polyline points="'+pm.join(' ')+'" fill="none" stroke="#f3d58a" stroke-width="3.5" stroke-linejoin="round"/>';
+  if(PB&&PB<=H){var px=X(PB);s+='<line x1="'+px+'" x2="'+px+'" y1="'+T+'" y2="'+(T+h)+'" stroke="#fff" stroke-opacity=".7" stroke-dasharray="4 4"/>'+(P?'':'<rect x="'+(px-62)+'" y="'+(T+h-30)+'" width="124" height="22" rx="6" fill="#f5f2ea"/><text x="'+px+'" y="'+(T+h-15)+'" fill="#17140f" font-size="11" text-anchor="middle" font-family="Montserrat" font-weight="800">investimento pago</text>')}
+  if(P){var sx=X(P.Ts),yb=Y(met(P.Ts)),ya=Y(cur(P.Ts)),lx=Math.min(Math.max(sx,L+92),W-R-92);
+    s+='<line x1="'+sx+'" x2="'+sx+'" y1="'+T+'" y2="'+(T+h)+'" stroke="#d4a64a" stroke-width="2" stroke-dasharray="6 4"/>';
+    s+='<circle cx="'+sx+'" cy="'+yb+'" r="6" fill="#f3d58a" stroke="#17140f" stroke-width="2"/><circle cx="'+sx+'" cy="'+ya+'" r="5" fill="#c4b99f" stroke="#17140f" stroke-width="2"/>';
+    s+='<rect x="'+(lx-90)+'" y="'+(T+2)+'" width="180" height="22" rx="6" fill="#d4a64a"/><text x="'+lx+'" y="'+(T+17)+'" fill="#1a1205" font-size="11.5" text-anchor="middle" font-family="Montserrat" font-weight="800">projeção · '+fd(SEL)+'</text>';
+    var tb=Math.max(T+38,yb-10);s+='<text x="'+(sx-10)+'" y="'+tb+'" fill="#f3d58a" font-size="12.5" text-anchor="end" font-family="Montserrat" font-weight="800">'+kbrl(met(P.Ts))+'</text>';
+    s+='<text x="'+(sx-10)+'" y="'+Math.min(T+h-6,ya+18)+'" fill="#c4b99f" font-size="12" text-anchor="end" font-family="Montserrat" font-weight="700">'+kbrl(cur(P.Ts))+'</text>'}
+  $('g').innerHTML=s}
+$('calPrev').onclick=function(){mv(-1)};$('calNext').onclick=function(){mv(1)};
+var DAY=new Date().toDateString();setInterval(function(){if(new Date().toDateString()!==DAY){DAY=new Date().toDateString();VIEW=null;calc()}},60000);
+var lastArgs=null;function fit(){var on=innerWidth>=900&&innerWidth/innerHeight>=1.15;document.documentElement.classList.toggle('fit',on);var st=$('stage');
+  if(on){var k=Math.min(innerWidth/1600,innerHeight/900);st.style.transform='translate(-50%,-50%) scale('+k+')'}else st.style.transform=''}
+addEventListener('resize',function(){fit();calc()});fit();
+document.querySelectorAll('input,select').forEach(function(e){e.addEventListener('input',calc)});
+calc();
+})();
+</script>
+</body></html>
