@@ -14,7 +14,7 @@ const SESSION_KEY = 'launchos:session:v1'
 const TABLES: TableName[] = [
   'profiles', 'experts', 'user_experts', 'projects', 'project_phases', 'phase_history', 'movements', 'page_types', 'pages',
   'ad_accounts', 'campaigns', 'ad_sets', 'ads', 'ad_metrics_daily', 'products', 'sales', 'expense_categories', 'expenses',
-  'tasks', 'task_comments', 'task_templates', 'files', 'activity_log', 'section_configs', 'section_records', 'app_settings', 'project_links', 'section_shares', 'creative_people', 'project_updates', 'creatives', 'launch_stages', 'brand_docs', 'v8_clientes', 'v8_agentes', 'v8_avisos', 'v8_agente_execucoes',
+  'tasks', 'task_comments', 'task_templates', 'files', 'activity_log', 'section_configs', 'section_records', 'app_settings', 'project_links', 'section_shares', 'creative_people', 'project_updates', 'creatives', 'launch_stages', 'brand_docs', 'v8_clientes', 'v8_agentes', 'v8_avisos', 'v8_agente_execucoes', 'v8_buscas',
 ]
 
 /** Dependências (filhos) usadas para exclusão em cascata, como ON DELETE CASCADE no Postgres. */
@@ -555,8 +555,6 @@ export class LocalBackend implements Backend {
         this.persist(['projects', 'pages'])
         return slug as R
       }
-      case 'buscar_medicos':
-        throw new BackendError('A busca de médicos só funciona com o Supabase configurado.', 'integration_pending')
       case 'invite_link':
         throw new BackendError('Links de convite só funcionam com o Supabase configurado.', 'integration_pending')
       case 'meta_connect_url':

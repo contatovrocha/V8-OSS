@@ -677,6 +677,18 @@ export interface AgenteExecucao {
   created_at: string
 }
 
+/** Pedido de busca de médicos: o agente lê, pesquisa e grava os achados em v8_clientes. */
+export interface Busca {
+  id: string
+  especialidade: string
+  regiao: string
+  status: 'pendente' | 'buscando' | 'concluida' | 'falhou' | 'cancelada'
+  novos: number
+  resumo: string
+  created_at: string
+  updated_at: string
+}
+
 export interface TableMap {
   profiles: Profile
   experts: Expert
@@ -715,6 +727,7 @@ export interface TableMap {
   v8_agentes: Agente
   v8_avisos: Aviso
   v8_agente_execucoes: AgenteExecucao
+  v8_buscas: Busca
 }
 
 export type TableName = keyof TableMap

@@ -7,67 +7,50 @@ import { useAction } from '@/components/ui/overlay'
 import { Badge, Button, Card, EmptyState, ErrorState, Field, Input, Skeleton } from '@/components/ui/primitives'
 import { backend } from '@/data/client'
 import { invalidate, refresh, useRows } from '@/data/store'
-import type { Cliente } from '@/data/types'
+import type { Busca, Cliente } from '@/data/types'
 import { date } from '@/lib/format'
+import { proximaChecagem } from '@/lib/buscas'
 import { etapaDef, linkSeguro } from '@/lib/funil'
 
-const LIMITE_MS = 160_000
+const hora = (d: Date) => new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' }).format(d)
+
+function situacao(b: Busca) {
+  const alvo = `${b.especialidade} em ${b.regiao}`
+  if (b.status === 'buscando') return `Pesquisando ${alvo}. Os nomes aparecem abaixo quando terminar.`
+  if (b.status === 'pendente') {
+    const p = proximaChecagem(new Date())
+    return `Pedido recebido: ${alvo}. A pesquisa começa ${p.amanha ? 'amanhã ' : ''}por volta das ${hora(p.quando)}. Pode fechar a página.`
+  }
+  return b.status === 'cancelada' ? '' : `Última busca, ${alvo}: ${b.resumo}`
+}
 
 export default function MedicosPage() {
   const clientes = useRows('v8_clientes')
-  const agentes = useRows('v8_agentes')
+  const buscas = useRows('v8_buscas')
   const [especialidade, setEspecialidade] = useState('Dermatologia')
   const [regiao, setRegiao] = useState('Alphaville, Barueri')
-  const [pronto, setPronto] = useState<boolean | null>(null)
-  const [busca, setBusca] = useState<{ inicio: number; antes: string | null } | null>(null)
-  const [seg, setSeg] = useState(0)
-  const [aviso, setAviso] = useState('')
-  const agente = agentes.rows.find((a) => a.slug === 'medicos')
-  const execucao = agente?.ultima_execucao ?? null
+  const { run, busy } = useAction()
+  const ultima = [...buscas.rows].sort((a, b) => b.created_at.localeCompare(a.created_at))[0]
+  const aberta = ultima && (ultima.status === 'pendente' || ultima.status === 'buscando') ? ultima : null
+  const abertaId = aberta?.id
   const lista = clientes.rows.filter((c) => c.origem === 'medicos' && c.etapa !== 'descartado').sort((a, b) => Number(b.etapa === 'novo') - Number(a.etapa === 'novo') || b.created_at.localeCompare(a.created_at))
   const novos = lista.filter((c) => c.etapa === 'novo').length
 
+  // Reserva para quando o aviso em tempo real cair: relê enquanto houver pedido aberto.
   useEffect(() => {
-    let vivo = true
-    backend.rpc<{ pronto: boolean }>('buscar_medicos', { consultar: true }).then((r) => vivo && setPronto(!!r.pronto), () => vivo && setPronto(false))
-    return () => { vivo = false }
-  }, [])
+    if (!abertaId) return
+    const t = setInterval(() => { void refresh('v8_buscas'); void refresh('v8_clientes') }, 30_000)
+    return () => clearInterval(t)
+  }, [abertaId])
 
-  // A busca roda no servidor: enquanto ela não termina, a lista é relida a cada 5 segundos.
-  useEffect(() => {
-    if (!busca) return
-    const t = setInterval(() => {
-      const passou = Date.now() - busca.inicio
-      setSeg(Math.round(passou / 1000))
-      if (passou > LIMITE_MS) {
-        setBusca(null)
-        setAviso('A busca não terminou no tempo esperado. Tente um bairro ou uma especialidade só.')
-      }
-    }, 1000)
-    const r = setInterval(() => { void refresh('v8_clientes'); void refresh('v8_agentes') }, 5000)
-    return () => { clearInterval(t); clearInterval(r) }
-  }, [busca])
-
-  useEffect(() => {
-    if (!busca || execucao === busca.antes) return
-    setBusca(null)
-    setAviso(agente?.ultimo_resumo ?? 'Busca terminada.')
-    void refresh('v8_clientes')
-  }, [busca, execucao, agente?.ultimo_resumo])
-
-  const buscar = async (e: FormEvent) => {
+  const buscar = (e: FormEvent) => {
     e.preventDefault()
-    if (busca || !especialidade.trim() || !regiao.trim()) return
-    setAviso('')
-    setSeg(0)
-    setBusca({ inicio: Date.now(), antes: execucao })
-    try {
-      await backend.rpc('buscar_medicos', { especialidade, regiao })
-    } catch (err) {
-      setBusca(null)
-      setAviso(err instanceof Error ? err.message : 'Não foi possível começar a busca.')
-    }
+    if (aberta || busy) return
+    const pedido = { especialidade: especialidade.trim(), regiao: regiao.trim() }
+    if (pedido.especialidade.length < 2 || pedido.regiao.length < 2) return
+    void run(async () => { await backend.insert('v8_buscas', { ...pedido, status: 'pendente', novos: 0, resumo: '' }); await invalidate('v8_buscas') }, 'Pedido enviado.')
   }
+  const cancelar = (b: Busca) => run(async () => { await backend.update('v8_buscas', b.id, { status: 'cancelada' }); await invalidate('v8_buscas') }, 'Pedido cancelado.')
 
   return (
     <div>
@@ -76,11 +59,12 @@ export default function MedicosPage() {
         <form onSubmit={buscar} className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
           <Field label="Especialidade"><Input value={especialidade} maxLength={80} onChange={(e) => setEspecialidade(e.target.value)} /></Field>
           <Field label="Cidade ou bairro"><Input value={regiao} maxLength={80} onChange={(e) => setRegiao(e.target.value)} /></Field>
-          <Button type="submit" variant="primary" icon={Search} loading={!!busca} disabled={!pronto}>{busca ? 'Buscando' : 'Buscar médicos'}</Button>
+          <Button type="submit" variant="primary" icon={Search} loading={busy || aberta?.status === 'buscando'} disabled={!!aberta || !!buscas.error}>{aberta ? (aberta.status === 'buscando' ? 'Pesquisando' : 'Na fila') : 'Buscar médicos'}</Button>
         </form>
-        <p role="status" className="text-sm text-muted mt-3 empty:hidden">
-          {busca ? `Pesquisando há ${seg} s. Pode levar até 2 minutos, e os nomes aparecem abaixo.` : aviso || (pronto === false ? 'Falta ligar a chave da pesquisa. Enquanto isso, a busca automática traz nomes novos todo dia às 7h41.' : '')}
-        </p>
+        <div className="flex flex-wrap items-center gap-x-3 mt-3 empty:hidden">
+          {ultima && <p role="status" className="text-sm text-muted">{situacao(ultima)}</p>}
+          {aberta && <Button size="sm" variant="ghost" disabled={busy} onClick={() => cancelar(aberta)}>Cancelar pedido</Button>}
+        </div>
       </Card>
       {clientes.error && <ErrorState message={clientes.error} onRetry={clientes.reload} />}
       {clientes.loading && !clientes.rows.length ? <Skeleton className="h-80" /> : !lista.length ? (
